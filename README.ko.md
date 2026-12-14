@@ -122,8 +122,8 @@ source-available 라이선스로 공개합니다. PyPI 에는 없고 소스에�
 분류자가 있어 실수로 PyPI 에 올려도 거부됩니다.
 
 ```bash
-pip install '.[all]'      # receiver + hand + viz + webxr
-pip install '.[receiver]' # 또는 일부만: receiver / hand / viz / webxr
+pip install '.[all]'      # receiver + viz + webxr
+pip install '.[receiver]' # 또는 일부만: receiver / viz / webxr
 pip install -e '.[all]'   # 개발용 editable
 ```
 
@@ -131,17 +131,22 @@ pip install -e '.[all]'   # 개발용 editable
 |---|---|---|
 | `receiver` | `airgloveclient_sdk`(git 태그 v1.0.0) | AirGlove(Spine) 입력 |
 | `webxr` | `websockets`, `cryptography` | Quest 핸드트래킹(헤드셋 브라우저) 입력 |
-| `hand` | `dexhand-description` | DexPilot 엔진(URDF 자산) |
 | `viz` | `viser`, `trimesh`, `pycollada` | 로봇 손 시각화 |
 
 DexPilot 엔진은 dex-retargeting 최적화기를 numpy 로 옮긴
 자체 구현이고 URDF 기구학도 numpy 자체 구현(`py_airglove_sdk.kinematics`)이라 torch·dex-retargeting·pinocchio 가 필요 없습니다.
 numpy·scipy·pyyaml 만 쓰는 순수 파이썬이라 Python 3.10–3.13 과 Pyodide 에서 돕니다 (numpy 2.3 이상에서 리타게팅 중 간헐적 segfault 가 있어 numpy 2.3 미만으로 제한). `pin` 은 `dev` 의존성으로만 남아
 설치돼 있으면 테스트가 기구학을 pinocchio 와 대조합니다.
-SLSQP 는 기본 의존성인 scipy 의 것을 씁니다. numpy 상한은 두지 않습니다. URDF·메쉬는 별도 패키지
-[`dexhand-description`](https://github.com/whats-lab/RoboticsHandURDF_Assets)(`hand` extra 가 설치)에서 오고,
-다른 자산 폴더를 쓰려면 `WHATSLAB_MODELS_ROOT` 를 지정합니다. 기구학은 URDF 만 쓰고, `viz` 는
-손의 원본 메쉬를 처음 한 번 사용자 캐시로 받습니다(오프라인 전에 `dexhand-fetch <hand>` 로 미리 받아 둘 수 있음).
+SLSQP 는 기본 의존성인 scipy 의 것을 씁니다. numpy 상한은 두지 않습니다. 내장 손의 URDF 는
+[`RoboticsHandURDF_Assets`](https://github.com/whats-lab/RoboticsHandURDF_Assets) 에서 오며 따로 설치하지
+않습니다. 처음 쓸 때 SDK 가 그 릴리스(v1.0.0, 고정된 SHA-256 으로 검증)를
+`~/.cache/py_airglove_sdk/dexhand_description-1.0.0/` 에 받고, 이후에는 그 폴더를 씁니다. 오프라인이면 다른
+PC 의 그 폴더를 같은 위치에 복사합니다. 기구학은 URDF 만 쓰고, `viz` 는 손의 원본 메쉬를 처음 한 번 사용자
+캐시로 받습니다.
+
+직접 만든 손은 자산이 필요 없습니다. `configs/hands` 의 설정과 같은 형식으로 yaml 을 쓰고 `urdf:` 에 URDF
+경로(yaml 파일 기준 상대 경로 또는 절대 경로)를 적은 뒤, 그 파일 경로를 넘깁니다:
+`HandRetargeter("~/hands/my_hand_right.yaml")`.
 
 ## 호환성
 
@@ -226,13 +231,13 @@ python tools/bench_hand_retarget.py --help                               # 리�
 테스트는 `pip install -e '.[all,dev]' && pytest`, 린트는 `ruff check .` 로 돌립니다(ruff 로 PEP 8 검사:
 pycodestyle·pep8-naming·isort·pyflakes, 줄 길이 99).
 
-손 미리보기 사이트(`site/`, `.github/workflows/pages.yml` 로 배포)는 `dexterous-hand-urdf` 체크아웃으로
+손 미리보기 사이트(`site/`, `.github/workflows/pages.yml` 로 배포)는 `RoboticsHandURDF_Assets` 체크아웃으로
 로컬에서 `_site/` 에 빌드합니다.
 
 ```bash
 uv build --wheel --out-dir dist
 uv run --no-project --with dist/py_airglove_sdk-1.0.0-py3-none-any.whl python site/build.py \
-    --repo ../dexterous-hand-urdf --wheel dist/py_airglove_sdk-1.0.0-py3-none-any.whl
+    --repo ../RoboticsHandURDF_Assets --wheel dist/py_airglove_sdk-1.0.0-py3-none-any.whl
 python -m http.server -d _site
 ```
 

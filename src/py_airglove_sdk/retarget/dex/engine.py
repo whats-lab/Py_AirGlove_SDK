@@ -53,6 +53,22 @@ def resolve_hand_config(name: str, side: Optional[str] = None) -> str:
     )
 
 
+def hand_urdf_path(cfg: DexHandConfig, urdf_root: Optional[str] = None) -> str:
+    """Return the URDF of a hand config.
+
+    Built-in configs (and ones built in code) resolve against the hand assets; a config file of
+    your own resolves its ``urdf`` against the file's folder, so it needs no hand assets.
+    """
+    urdf = os.path.expanduser(cfg.urdf)
+    if urdf_root:
+        return os.path.join(urdf_root, urdf)
+    if os.path.isabs(urdf):
+        return urdf
+    builtin = os.path.join(configs_root(), HANDS_DIR)
+    if cfg.path is None or os.path.dirname(os.path.abspath(cfg.path)) == os.path.abspath(builtin):
+        return os.path.join(models_root(), urdf)
+    return os.path.join(os.path.dirname(cfg.path), urdf)
+
 @dataclass
 class DexHandConfig:
     name: str
@@ -140,7 +156,7 @@ class DexEngine:
                 f"DexEngine 가 모르는 인자: {sorted(unknown)} — "
                 f"retargeting 키만 덮어쓸 수 있다: {sorted(_DEX_KEYS)}"
             )
-        self.urdf_path = os.path.join(urdf_root or models_root(), cfg.urdf)
+        self.urdf_path = hand_urdf_path(cfg, urdf_root)
         if not os.path.isfile(self.urdf_path):
             raise FileNotFoundError(f"{cfg.name}: URDF 없음 {self.urdf_path}")
 
@@ -337,5 +353,6 @@ __all__ = [
     "DexHandConfig",
     "DexEngine",
     "hand_config_names",
+    "hand_urdf_path",
     "resolve_hand_config",
 ]

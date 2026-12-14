@@ -22,10 +22,9 @@ dependencies = [
 
 [project.optional-dependencies]
 receiver = ["airgloveclient_sdk @ git+https://github.com/whats-lab/AirGloveClient_SDK.git@v1.0.0#subdirectory=python"]
-hand     = ["dexhand-description @ git+https://github.com/whats-lab/RoboticsHandURDF_Assets.git@v1.0.0"]
 viz      = ["viser", "trimesh", "pycollada"]
 webxr    = ["websockets>=13", "cryptography"]
-all      = ["py_airglove_sdk[receiver,hand,viz,webxr]"]
+all      = ["py_airglove_sdk[receiver,viz,webxr]"]
 dev      = ["pytest", "pin>=2.7"]
 
 [tool.setuptools]

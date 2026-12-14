@@ -389,5 +389,10 @@ multiplier 1 로 따라가 엄지를 맞세우면 새끼 쪽 손바닥이 거꾸
 
 ## py_airglove_sdk.paths — 자산 경로 해석
 
-- `models_root()` — URDF/메쉬 루트. `WHATSLAB_MODELS_ROOT` > `dexhand_description` 패키지 share(lazy import).
+- `models_root()` — 내장 손 URDF 루트. `hands_dir()` 폴더가 없으면 RoboticsHandURDF_Assets 릴리스
+  (`HANDS_VERSION`)를 받아 `HANDS_SHA256` 으로 검증한 뒤 푼다.
+- `hands_dir()` — 내장 손 자산 폴더(`~/.cache/py_airglove_sdk/dexhand_description-<버전>`).
+- `is_builtin_urdf(urdf)` / `mesh_urdf(urdf)` — 내장 손 URDF 여부 / 메쉬를 받은 사본 경로. 직접 만든 URDF 는 그대로 둔다.
+- 손 설정의 `urdf:` 해석(`retarget.dex.hand_urdf_path`): `urdf_root` 를 주면 그 기준, 절대 경로면 그대로, 내장 설정은
+  `models_root()` 기준, 직접 만든 yaml 은 그 파일의 폴더 기준(자산을 받지 않음).
 - `configs_root()` — 손 리타게팅 설정(`configs/hands`) 루트. `WHATSLAB_CONFIGS_ROOT` > 동봉 `py_airglove_sdk/configs`.

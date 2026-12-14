@@ -12,7 +12,7 @@ import viser
 from scipy.spatial.transform import Rotation
 
 from py_airglove_sdk.kinematics import Kinematics, origin_matrix
-from py_airglove_sdk.paths import mesh_urdf, models_root
+from py_airglove_sdk.paths import is_builtin_urdf, mesh_urdf, models_root
 
 _log = logging.getLogger(__name__)
 
@@ -185,8 +185,9 @@ class HandViz:
         self._scene = None
 
     def start(self) -> None:
-        self._scene = URDFScene(get_server(self.port), mesh_urdf(self.urdf), models_root(),
-                                self.root_path)
+        root = (models_root() if is_builtin_urdf(self.urdf)
+                else os.path.dirname(os.path.abspath(self.urdf)))
+        self._scene = URDFScene(get_server(self.port), mesh_urdf(self.urdf), root, self.root_path)
         if self.root_pose is not None:
             self._scene.set_root(np.asarray(self.root_pose, dtype=float))
 

@@ -20,20 +20,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.0
-      - name: Resolve dexhand-description pin from pyproject.toml
+      - name: Resolve the hand assets version from paths.py
         id: hands
         shell: python
         run: |
           import os
           import re
-          import tomllib
 
-          extras = tomllib.load(open("pyproject.toml", "rb"))["project"]["optional-dependencies"]
-          spec = next(d for d in extras["hand"] if d.startswith("dexhand-description"))
-          url = spec.split("@", 1)[1].strip()
-          m = re.fullmatch(r"git\+https://github\.com/([^/]+/[^@/]+?)(?:\.git)?(?:@(.+))?", url)
+          src = open("src/py_airglove_sdk/paths.py", encoding="utf-8").read()
+          version = re.search(r'^HANDS_VERSION = "([^"]+)"', src, re.M).group(1)
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"repo={m.group(1)}\nref={m.group(2) or ''}\n")
+              f.write(f"repo=whats-lab/RoboticsHandURDF_Assets\nref=v{version}\n")
       - uses: actions/checkout@v7
         with:
           repository: ${{ steps.hands.outputs.repo }}
