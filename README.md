@@ -146,7 +146,7 @@ needs neither torch, dex-retargeting nor pinocchio — numpy, scipy (SLSQP) and 
 makes it pure Python (Python 3.10–3.13, and Pyodide). numpy is held below 2.3: retargeting segfaults intermittently on numpy 2.3 and later. `pin` is a `dev`
 dependency only: the tests check the kinematics against pinocchio when it is installed.
 URDFs and meshes come from
-[`dexhand-description`](https://github.com/whats-lab/dexterous-hand-urdf) (pulled in by the
+[`dexhand-description`](https://github.com/whats-lab/RoboticsHandURDF_Assets) (pulled in by the
 `hand` extra); point `WHATSLAB_MODELS_ROOT` at another asset tree to override it. Kinematics needs only
 the URDFs; `viz` downloads the hand's original meshes once into the user cache
 (`dexhand-fetch <hand>` does the same ahead of time, e.g. before going offline).

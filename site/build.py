@@ -37,7 +37,7 @@ def parse_args():
     p.add_argument("--motions", type=Path, default=HERE / "motions")
     p.add_argument("--out", type=Path, default=HERE.parent / "_site")
     p.add_argument("--wheel", type=Path, required=True)
-    p.add_argument("--repo-url", default="https://github.com/whats-lab/dexterous-hand-urdf")
+    p.add_argument("--repo-url", default="https://github.com/whats-lab/RoboticsHandURDF_Assets")
     p.add_argument("--ref", default="master")
     p.add_argument("--jobs", type=int, default=os.cpu_count())
     p.add_argument("--check-only", action="store_true")

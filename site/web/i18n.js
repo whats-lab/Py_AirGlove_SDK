@@ -1,5 +1,5 @@
 const SDK = "https://github.com/whats-lab/Py_AirGlove_SDK";
-const HANDS = "https://github.com/whats-lab/dexterous-hand-urdf";
+const HANDS = "https://github.com/whats-lab/RoboticsHandURDF_Assets";
 const link = (href, text) => `<a href="${href}" rel="noopener">${text}</a>`;
 
 const STRINGS = {
