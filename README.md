@@ -158,7 +158,7 @@ the URDFs; `viz` downloads the hand's original meshes once into the user cache
 | AirGlove | **Spine 3.0.0** (OSC protocol 3) running on the same machine |
 | Quest hand tracking | the headset's browser (WebXR); no app to install, no Spine |
 
-`AirGloveReceiver` wraps [AirGlove-Client](https://github.com/whats-lab/AirGlove-Client)
+`AirGloveReceiver` wraps [AirGloveClient_SDK](https://github.com/whats-lab/AirGloveClient_SDK)
 (`airglove-client` 1.0.0). Spine 2.x is not supported since whatslab 1.0.0; use whatslab 0.4.x
 for it. Spine sends to one client per machine (UDP 4040), so only one process on the Spine PC
 can receive the glove. Per hand it delivers `HandPose.xr_joints`, the 26 OpenXR joints as a
@@ -167,8 +167,8 @@ sends for the wrist is an uncalibrated IMU quaternion, not a wrist pose. Field-l
 [API.md](docs/API.md) (OpenXR glove).
 
 Only need the raw glove data, another language (C/C++, C#, Unity, Unreal) or your own
-retargeting? Use [AirGlove-Client](https://github.com/whats-lab/AirGlove-Client) directly. For
-ROS 2, see [whatslab-ros2](https://github.com/whats-lab/whatslab-ros2).
+retargeting? Use [AirGloveClient_SDK](https://github.com/whats-lab/AirGloveClient_SDK) directly. For
+ROS 2, see [Ros2_AirGlove_SDK](https://github.com/whats-lab/Ros2_AirGlove_SDK).
 
 Recording is left to your pipeline: the SDK gives plain data (OpenXR 26-joint hands,
 `{joint_name: rad}`, timestamps), so it fits LeRobot, HDF5 or your own format; on ROS 2,

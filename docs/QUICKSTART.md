@@ -21,7 +21,7 @@
 ## 1. 설치
 
 ```bash
-git clone https://github.com/whats-lab/whatslab-sdk.git
+git clone https://github.com/whats-lab/Py_AirGlove_SDK.git
 cd whatslab-sdk
 python3 -m venv .venv
 PY=.venv/bin/python

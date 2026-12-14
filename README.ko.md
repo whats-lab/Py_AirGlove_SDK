@@ -150,15 +150,15 @@ SLSQP 는 기본 의존성인 scipy 의 것을 씁니다. numpy 상한은 두지
 | AirGlove | 같은 PC 에서 도는 **Spine 3.0.0**(OSC 프로토콜 3) |
 | Quest 핸드트래킹 | 헤드셋 브라우저(WebXR). 앱 설치도 Spine 도 필요 없습니다 |
 
-`AirGloveReceiver` 는 [AirGlove-Client](https://github.com/whats-lab/AirGlove-Client)(`airglove-client`
+`AirGloveReceiver` 는 [AirGloveClient_SDK](https://github.com/whats-lab/AirGloveClient_SDK)(`airglove-client`
 1.0.0)를 감쌉니다. whatslab 1.0.0 부터 Spine 2.x 는 지원하지 않으며, Spine 2.x 에는 whatslab 0.4.x 를 쓰세요.
 Spine 은 PC 당 클라이언트 하나(UDP 4040)에만 보내므로 Spine PC 에서 글러브를 받을 수 있는 프로세스는
 하나뿐입니다. 손마다 `HandPose.xr_joints`(OpenXR 26관절, 손목 기준 `(26, 8)` 배열)를 줍니다.
 손목 자세는 주지 않습니다 — Spine 이 보내는 손목 값은 손목 자세가 아니라 캘리브레이션되지 않은 IMU 쿼터니언입니다. 필드 세부는 [API.md](docs/API.md) 「OpenXR 글러브」에 있습니다.
 
 글러브 원시 데이터만 필요하거나, 다른 언어(C/C++, C#, Unity, Unreal)를 쓰거나, 리타게팅을 직접 하려면
-[AirGlove-Client](https://github.com/whats-lab/AirGlove-Client) 를 바로 쓰세요. ROS 2 는
-[whatslab-ros2](https://github.com/whats-lab/whatslab-ros2) 를 보세요.
+[AirGloveClient_SDK](https://github.com/whats-lab/AirGloveClient_SDK) 를 바로 쓰세요. ROS 2 는
+[Ros2_AirGlove_SDK](https://github.com/whats-lab/Ros2_AirGlove_SDK) 를 보세요.
 
 녹화는 사용하는 쪽 파이프라인에 맡깁니다. SDK 는 단순한 데이터(OpenXR 26관절 손, `{관절 이름: rad}`, 시각)를
 주므로 LeRobot, HDF5, 자체 포맷 어디에든 붙습니다. ROS 2 에서는 whatslab-ros2 토픽을 rosbag2 로 녹화하면 됩니다.

@@ -21,7 +21,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-receiver = ["airglove-client @ git+https://github.com/whats-lab/AirGlove-Client.git@v1.0.0#subdirectory=python"]
+receiver = ["airglove-client @ git+https://github.com/whats-lab/AirGloveClient_SDK.git@v1.0.0#subdirectory=python"]
 hand     = ["dexhand-description @ git+https://github.com/whats-lab/dexterous-hand-urdf.git@v1.0.0"]
 viz      = ["viser", "trimesh", "pycollada"]
 webxr    = ["websockets>=13", "cryptography"]
