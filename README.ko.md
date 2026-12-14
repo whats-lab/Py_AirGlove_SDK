@@ -136,7 +136,7 @@ pip install -e '.[all]'   # 개발용 editable
 
 DexPilot 엔진은 dex-retargeting 최적화기를 numpy 로 옮긴
 자체 구현이고 URDF 기구학도 numpy 자체 구현(`py_airglove_sdk.kinematics`)이라 torch·dex-retargeting·pinocchio 가 필요 없습니다.
-numpy·scipy·pyyaml 만 쓰는 순수 파이썬이라 Python 3.10–3.14 와 Pyodide 에서 돕니다. `pin` 은 `dev` 의존성으로만 남아
+numpy·scipy·pyyaml 만 쓰는 순수 파이썬이라 Python 3.10–3.13 과 Pyodide 에서 돕니다 (numpy 2.3 이상에서 리타게팅 중 간헐적 segfault 가 있어 numpy 2.3 미만으로 제한). `pin` 은 `dev` 의존성으로만 남아
 설치돼 있으면 테스트가 기구학을 pinocchio 와 대조합니다.
 SLSQP 는 기본 의존성인 scipy 의 것을 씁니다. numpy 상한은 두지 않습니다. URDF·메쉬는 별도 패키지
 [`dexhand-description`](https://github.com/whats-lab/dexterous-hand-urdf)(`hand` extra 가 설치)에서 오고,

@@ -143,7 +143,7 @@ pip install -e '.[all]'   # editable, for development
 The DexPilot engine carries its own numpy port of
 the dex-retargeting optimizer and its own numpy URDF kinematics (`py_airglove_sdk.kinematics`), so it
 needs neither torch, dex-retargeting nor pinocchio — numpy, scipy (SLSQP) and pyyaml only, which also
-makes it pure Python (Python 3.10–3.14, and Pyodide). numpy has no upper bound. `pin` is a `dev`
+makes it pure Python (Python 3.10–3.13, and Pyodide). numpy is held below 2.3: retargeting segfaults intermittently on numpy 2.3 and later. `pin` is a `dev`
 dependency only: the tests check the kinematics against pinocchio when it is installed.
 URDFs and meshes come from
 [`dexhand-description`](https://github.com/whats-lab/dexterous-hand-urdf) (pulled in by the
