@@ -4,11 +4,11 @@ pytest.importorskip("trimesh")
 pytest.importorskip("viser")
 
 def test_viz_exports_are_flat_classes():
-    import whatslab.viz
+    import py_airglove_sdk.viz
 
     for name in ("HandViz", "URDFScene"):
-        assert name in whatslab.viz.__all__, name
-    assert whatslab.viz.HandViz.__bases__ == (object,)
+        assert name in py_airglove_sdk.viz.__all__, name
+    assert py_airglove_sdk.viz.HandViz.__bases__ == (object,)
 
 
 class _Handle:
@@ -57,7 +57,7 @@ def _urdf(tmp_path, visual, collision):
 
 
 def test_missing_visual_mesh_falls_back_to_collision(tmp_path):
-    from whatslab.viz import URDFScene
+    from py_airglove_sdk.viz import URDFScene
 
     srv = _Server()
     scene = URDFScene(srv, _urdf(tmp_path, "missing.stl", "box.stl"), str(tmp_path))
@@ -65,7 +65,7 @@ def test_missing_visual_mesh_falls_back_to_collision(tmp_path):
 
 
 def test_unloadable_meshes_fall_back_to_skeleton(tmp_path):
-    from whatslab.viz import URDFScene
+    from py_airglove_sdk.viz import URDFScene
 
     (tmp_path / "hand.blend").write_text("")
     scene = URDFScene(_Server(), _urdf(tmp_path, "missing.stl", "hand.blend"), str(tmp_path))
@@ -77,7 +77,7 @@ def test_visual_material_colours_plain_meshes(tmp_path):
     import numpy as np
     import trimesh
 
-    from whatslab.viz import URDFScene
+    from py_airglove_sdk.viz import URDFScene
 
     trimesh.creation.box().export(tmp_path / "box.stl")
     painted = trimesh.creation.box()

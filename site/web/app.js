@@ -819,7 +819,7 @@ function engineConfigure() {
 const ENGINE_STAGES = {
   pyodide: ["Pyodide", 0, 0.4],
   packages: ["numpy, scipy", 0.4, 0.88],
-  wheel: ["whatslab-sdk", 0.88, 0.95],
+  wheel: ["py_airglove_sdk", 0.88, 0.95],
   engine: ["building engine", 0.95, 1],
 };
 
@@ -1023,7 +1023,7 @@ function renderInfo() {
   const unclear = h.licenseUnclear ? `<p class="note">${t("note.unclear")}</p>` : "";
   const meshes = current.data.meshes ? `${(sd.meshBytes / 1e6).toFixed(1)} MB` : t("stat.notshown");
   const snippet = sd.config
-    ? `from whatslab.retarget import HandRetargeter\n\nr = HandRetargeter("dex:${sd.config}", side="${current.side}")`
+    ? `from py_airglove_sdk.retarget import HandRetargeter\n\nr = HandRetargeter("dex:${sd.config}", side="${current.side}")`
     : "";
   $("#info").innerHTML = `
     <section class="panel stats" aria-label="Quick stats">

@@ -5,7 +5,7 @@ import os
 import time
 import numpy as np
 os.environ["WHATSLAB_MODELS_ROOT"] = "/models"
-from whatslab.retarget.dex import DexEngine
+from py_airglove_sdk.retarget.dex import DexEngine
 
 engine = None
 index = None

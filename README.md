@@ -1,6 +1,6 @@
 <p align="center"><img src="banner.jpg" alt="WHATs LAB" width="100%" ></p>
 
-<h1 align="center">whatslab</h1>
+<h1 align="center">Py_AirGlove_SDK</h1>
 
 <p align="center"><b>English</b> | <a href="README.ko.md">한국어</a></p>
 
@@ -10,10 +10,10 @@
   <img src="https://img.shields.io/badge/Spine-3.0.0-green.svg" alt="Spine"/>
 </p>
 
-**whatslab** is the hand SDK of WHATs LAB Corp. It is a pure-Python library that turns a
+**Py_AirGlove_SDK** is the hand SDK of WHATs LAB Corp. It is a pure-Python library that turns a
 human hand (the AirGlove data glove, or Quest hand tracking) into robot-hand joint angles.
 
-whatslab does not depend on ROS and runs in-process anywhere (MuJoCo, Isaac Sim, ROS 2).
+Py_AirGlove_SDK does not depend on ROS and runs in-process anywhere (MuJoCo, Isaac Sim, ROS 2).
 Its scope is the hand: input receivers, hand retargeting, a joint safety filter and
 visualization. **Arm IK, wrist tracking and arm control are not part
 of it** — the SDK gives hand joints relative to the wrist; get the wrist pose from your own tracker
@@ -52,7 +52,7 @@ mirroring the input.
 
 Configs for every hand in `dexhand-description` (human-shaped hands with 4 or 5 fingers), grouped as in
 that repository. Every hand is previewed with DexPilot retargeting in the browser at
-**[whats-lab.github.io/whatslab-sdk](https://whats-lab.github.io/whatslab-sdk/)**: synthetic motions (fist, pinches, V pose)
+**[whats-lab.github.io/Py_AirGlove_SDK](https://whats-lab.github.io/Py_AirGlove_SDK/)**: synthetic motions (fist, pinches, V pose)
 retargeted offline next to a human hand. Meshes are downloaded by the browser from each hand's upstream
 repository at the pinned commit.
 
@@ -135,13 +135,13 @@ pip install -e '.[all]'   # editable, for development
 
 | Extra | Brings in | Needed for |
 |---|---|---|
-| `receiver` | `airglove-client` (git tag v1.0.0) | AirGlove (Spine) input |
+| `receiver` | `airgloveclient_sdk` (git tag v1.0.0) | AirGlove (Spine) input |
 | `webxr` | `websockets`, `cryptography` | Quest hand tracking (headset browser) |
 | `hand` | `dexhand-description` | the DexPilot engine (URDF assets) |
 | `viz` | `viser`, `trimesh`, `pycollada` | robot-hand visualization |
 
 The DexPilot engine carries its own numpy port of
-the dex-retargeting optimizer and its own numpy URDF kinematics (`whatslab.kinematics`), so it
+the dex-retargeting optimizer and its own numpy URDF kinematics (`py_airglove_sdk.kinematics`), so it
 needs neither torch, dex-retargeting nor pinocchio — numpy, scipy (SLSQP) and pyyaml only, which also
 makes it pure Python (Python 3.10–3.14, and Pyodide). numpy has no upper bound. `pin` is a `dev`
 dependency only: the tests check the kinematics against pinocchio when it is installed.
@@ -159,7 +159,7 @@ the URDFs; `viz` downloads the hand's original meshes once into the user cache
 | Quest hand tracking | the headset's browser (WebXR); no app to install, no Spine |
 
 `AirGloveReceiver` wraps [AirGloveClient_SDK](https://github.com/whats-lab/AirGloveClient_SDK)
-(`airglove-client` 1.0.0). Spine 2.x is not supported since whatslab 1.0.0; use whatslab 0.4.x
+(`airgloveclient_sdk` 1.0.0). Spine 2.x is not supported since 1.0.0; use 0.4.x (released as `whatslab`)
 for it. Spine sends to one client per machine (UDP 4040), so only one process on the Spine PC
 can receive the glove. Per hand it delivers `HandPose.xr_joints`, the 26 OpenXR joints as a
 `(26, 8)` array relative to the wrist. No wrist pose is given: what Spine
@@ -172,12 +172,12 @@ ROS 2, see [Ros2_AirGlove_SDK](https://github.com/whats-lab/Ros2_AirGlove_SDK).
 
 Recording is left to your pipeline: the SDK gives plain data (OpenXR 26-joint hands,
 `{joint_name: rad}`, timestamps), so it fits LeRobot, HDF5 or your own format; on ROS 2,
-record the whatslab-ros2 topics with rosbag2.
+record the Ros2_AirGlove_SDK topics with rosbag2.
 
 ## Quick start
 
 ```python
-from whatslab.hand import HandModel
+from py_airglove_sdk.hand import HandModel
 
 m = HandModel("dex:orca", side="right")   # AirGlove → ORCA right hand
 m.start()
@@ -190,15 +190,15 @@ while True:
 Quest hand tracking instead of the glove:
 
 ```python
-from whatslab.receiver import WebXRHandReceiver
+from py_airglove_sdk.receiver import WebXRHandReceiver
 m = HandModel("dex:orca", hand_source=WebXRHandReceiver())   # open the printed https URL in the headset
 ```
 
 Your own hand source: build an `InputSample` and call `HandRetargeter` directly.
 
 ```python
-from whatslab.core.types import HandPose, InputSample
-from whatslab.retarget import HandRetargeter
+from py_airglove_sdk.core.types import HandPose, InputSample
+from py_airglove_sdk.retarget import HandRetargeter
 
 r = HandRetargeter("dex:orca", side="right")
 cmd = r.compute(InputSample(hand=HandPose(xr_joints=xr, tracked=True)))   # xr: (26, 8) OpenXR joints
@@ -212,10 +212,10 @@ tracking is lost and holds the last command when an input cannot be solved.
 ## Package layout
 
 ```
-whatslab/
+py_airglove_sdk/
 ├── core/             types (HandPose, InputSample, HandCommand), Receiver interface, OpenXR joints
 ├── receiver/
-│   ├── glove/        AirGloveReceiver (airglove-client, connection status and alarms)
+│   ├── glove/        AirGloveReceiver (airgloveclient_sdk, connection status and alarms)
 │   └── webxr/        WebXRHandReceiver, its websockets server, TLS certificate, headset page
 ├── retarget/
 │   ├── retargeter.py HandRetargeter, Engine protocol
@@ -243,8 +243,8 @@ The hand preview site (`site/`, deployed by `.github/workflows/pages.yml`) build
 
 ```bash
 uv build --wheel --out-dir dist
-uv run --no-project --with dist/whatslab_sdk-1.0.0-py3-none-any.whl python site/build.py \
-    --repo ../dexterous-hand-urdf --wheel dist/whatslab_sdk-1.0.0-py3-none-any.whl
+uv run --no-project --with dist/py_airglove_sdk-1.0.0-py3-none-any.whl python site/build.py \
+    --repo ../dexterous-hand-urdf --wheel dist/py_airglove_sdk-1.0.0-py3-none-any.whl
 python -m http.server -d _site
 ```
 
@@ -257,11 +257,11 @@ python -m http.server -d _site
 
 ## Acknowledgments
 
-whatslab builds on excellent open-source work:
+Py_AirGlove_SDK builds on excellent open-source work:
 [Pinocchio](https://github.com/stack-of-tasks/pinocchio) (reference kinematics in the tests),
 [dex-retargeting](https://github.com/dexsuite/dex-retargeting) (DexPilot hand retargeting, MIT —
 the DexPilot engine's optimizer is a numpy port of it; see
-[THIRD_PARTY_LICENSE](src/whatslab/retarget/dex/THIRD_PARTY_LICENSE)),
+[THIRD_PARTY_LICENSE](src/py_airglove_sdk/retarget/dex/THIRD_PARTY_LICENSE)),
 and [viser](https://github.com/nerfstudio-project/viser) (web 3D visualization).
 
 ## License

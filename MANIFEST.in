@@ -1,4 +1,4 @@
-graft src/whatslab/configs
+graft src/py_airglove_sdk/configs
 include README.md
-include src/whatslab/retarget/dex/THIRD_PARTY_LICENSE
+include src/py_airglove_sdk/retarget/dex/THIRD_PARTY_LICENSE
 global-exclude __pycache__ *.py[cod]

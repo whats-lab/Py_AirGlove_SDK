@@ -1,6 +1,6 @@
 import pytest
 
-from whatslab.safety import JointLimit, SafetyFilter, load_limits_from_urdf, tighten
+from py_airglove_sdk.safety import JointLimit, SafetyFilter, load_limits_from_urdf, tighten
 
 URDF = """<robot name="t">
   <joint name="j1" type="revolute"><limit lower="-1.0" upper="1.0" velocity="2.0"/></joint>
@@ -96,8 +96,8 @@ def test_hand_model_passes_measured_dt_to_filter():
 
     import numpy as np
 
-    from whatslab.core.types import HandPose, InputSample
-    from whatslab.hand import HandModel
+    from py_airglove_sdk.core.types import HandPose, InputSample
+    from py_airglove_sdk.hand import HandModel
 
     class _Source:
         def start(self): ...

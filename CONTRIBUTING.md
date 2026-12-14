@@ -2,7 +2,7 @@
 
 # Contributing
 
-Rules to read before changing whatslab-sdk, and the reasons behind them. Installation and usage are in
+Rules to read before changing py_airglove_sdk, and the reasons behind them. Installation and usage are in
 the [README](README.md); public symbols are in [API.md](docs/API.md) (Korean).
 
 ## Scope
@@ -17,7 +17,7 @@ The SDK covers **the hand** only: hand input, hand retargeting, a joint safety f
 
 ## The SDK is canonical
 
-This repository defines the API. Repositories that use the SDK (whatslab-ros2 and others) adapt to it.
+This repository defines the API. Repositories that use the SDK (Ros2_AirGlove_SDK and others) adapt to it.
 Do not keep compatibility code, options or aliases in the SDK for one consumer. For a breaking change,
 mark the commit title with `!` and fix the consumers.
 

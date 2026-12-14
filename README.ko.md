@@ -1,6 +1,6 @@
 <p align="center"><img src="banner.jpg" alt="WHATs LAB" width="100%"></p>
 
-<h1 align="center">whatslab</h1>
+<h1 align="center">Py_AirGlove_SDK</h1>
 
 <p align="center"><a href="README.md">English</a> | <b>한국어</b></p>
 
@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Spine-3.0.0-green.svg" alt="Spine"/>
 </p>
 
-**whatslab** 은 주식회사 왓츠랩(WHATs LAB Corp)의 손 SDK 입니다. 사람 손(데이터 글러브 AirGlove, 또는
+**Py_AirGlove_SDK** 은 주식회사 왓츠랩(WHATs LAB Corp)의 손 SDK 입니다. 사람 손(데이터 글러브 AirGlove, 또는
 Quest 핸드트래킹)을 로봇 손 관절각으로 바꾸는 순수 Python 라이브러리입니다.
 
 ROS 에 의존하지 않아 MuJoCo, Isaac Sim, ROS 2 어디서든 프로세스 안에서 씁니다. 범위는 손입니다 — 입력 수신,
@@ -46,7 +46,7 @@ SDK 는 손목 기준 손 관절을 주고, 손목 자세는 사용하는 쪽이
 경로도 됩니다). 한쪽 손 설정으로 반대쪽 손도 입력을 거울상으로 바꿔 씁니다.
 
 `dexhand-description` 의 손 전부(사람 손 모양 4·5손가락 손)에 설정이 있습니다. 묶음은 그 저장소와 같습니다.
-모든 손의 DexPilot 리타게팅은 **[whats-lab.github.io/whatslab-sdk](https://whats-lab.github.io/whatslab-sdk/)** 에서
+모든 손의 DexPilot 리타게팅은 **[whats-lab.github.io/Py_AirGlove_SDK](https://whats-lab.github.io/Py_AirGlove_SDK/)** 에서
 브라우저로 볼 수 있습니다. 합성 동작(주먹, 핀치, V 포즈)을 미리 리타게팅해 사람 손 옆에 보여 줍니다. 메시는 브라우저가
 손마다 고정 커밋의 업스트림 저장소에서 직접 받습니다.
 
@@ -129,13 +129,13 @@ pip install -e '.[all]'   # 개발용 editable
 
 | extra | 설치되는 것 | 용도 |
 |---|---|---|
-| `receiver` | `airglove-client`(git 태그 v1.0.0) | AirGlove(Spine) 입력 |
+| `receiver` | `airgloveclient_sdk`(git 태그 v1.0.0) | AirGlove(Spine) 입력 |
 | `webxr` | `websockets`, `cryptography` | Quest 핸드트래킹(헤드셋 브라우저) 입력 |
 | `hand` | `dexhand-description` | DexPilot 엔진(URDF 자산) |
 | `viz` | `viser`, `trimesh`, `pycollada` | 로봇 손 시각화 |
 
 DexPilot 엔진은 dex-retargeting 최적화기를 numpy 로 옮긴
-자체 구현이고 URDF 기구학도 numpy 자체 구현(`whatslab.kinematics`)이라 torch·dex-retargeting·pinocchio 가 필요 없습니다.
+자체 구현이고 URDF 기구학도 numpy 자체 구현(`py_airglove_sdk.kinematics`)이라 torch·dex-retargeting·pinocchio 가 필요 없습니다.
 numpy·scipy·pyyaml 만 쓰는 순수 파이썬이라 Python 3.10–3.14 와 Pyodide 에서 돕니다. `pin` 은 `dev` 의존성으로만 남아
 설치돼 있으면 테스트가 기구학을 pinocchio 와 대조합니다.
 SLSQP 는 기본 의존성인 scipy 의 것을 씁니다. numpy 상한은 두지 않습니다. URDF·메쉬는 별도 패키지
@@ -150,8 +150,8 @@ SLSQP 는 기본 의존성인 scipy 의 것을 씁니다. numpy 상한은 두지
 | AirGlove | 같은 PC 에서 도는 **Spine 3.0.0**(OSC 프로토콜 3) |
 | Quest 핸드트래킹 | 헤드셋 브라우저(WebXR). 앱 설치도 Spine 도 필요 없습니다 |
 
-`AirGloveReceiver` 는 [AirGloveClient_SDK](https://github.com/whats-lab/AirGloveClient_SDK)(`airglove-client`
-1.0.0)를 감쌉니다. whatslab 1.0.0 부터 Spine 2.x 는 지원하지 않으며, Spine 2.x 에는 whatslab 0.4.x 를 쓰세요.
+`AirGloveReceiver` 는 [AirGloveClient_SDK](https://github.com/whats-lab/AirGloveClient_SDK)(`airgloveclient_sdk`
+1.0.0)를 감쌉니다. 1.0.0 부터 Spine 2.x 는 지원하지 않으며, Spine 2.x 에는 0.4.x(`whatslab` 이름으로 배포)를 쓰세요.
 Spine 은 PC 당 클라이언트 하나(UDP 4040)에만 보내므로 Spine PC 에서 글러브를 받을 수 있는 프로세스는
 하나뿐입니다. 손마다 `HandPose.xr_joints`(OpenXR 26관절, 손목 기준 `(26, 8)` 배열)를 줍니다.
 손목 자세는 주지 않습니다 — Spine 이 보내는 손목 값은 손목 자세가 아니라 캘리브레이션되지 않은 IMU 쿼터니언입니다. 필드 세부는 [API.md](docs/API.md) 「OpenXR 글러브」에 있습니다.
@@ -161,12 +161,12 @@ Spine 은 PC 당 클라이언트 하나(UDP 4040)에만 보내므로 Spine PC �
 [Ros2_AirGlove_SDK](https://github.com/whats-lab/Ros2_AirGlove_SDK) 를 보세요.
 
 녹화는 사용하는 쪽 파이프라인에 맡깁니다. SDK 는 단순한 데이터(OpenXR 26관절 손, `{관절 이름: rad}`, 시각)를
-주므로 LeRobot, HDF5, 자체 포맷 어디에든 붙습니다. ROS 2 에서는 whatslab-ros2 토픽을 rosbag2 로 녹화하면 됩니다.
+주므로 LeRobot, HDF5, 자체 포맷 어디에든 붙습니다. ROS 2 에서는 Ros2_AirGlove_SDK 토픽을 rosbag2 로 녹화하면 됩니다.
 
 ## 빠른 시작
 
 ```python
-from whatslab.hand import HandModel
+from py_airglove_sdk.hand import HandModel
 
 m = HandModel("dex:orca", side="right")   # AirGlove → ORCA 오른손
 m.start()
@@ -179,15 +179,15 @@ while True:
 글러브 대신 Quest 핸드트래킹:
 
 ```python
-from whatslab.receiver import WebXRHandReceiver
+from py_airglove_sdk.receiver import WebXRHandReceiver
 m = HandModel("dex:orca", hand_source=WebXRHandReceiver())   # 출력되는 https 주소를 헤드셋에서 연다
 ```
 
 직접 만든 손 입력: `InputSample` 을 만들어 `HandRetargeter` 를 바로 부릅니다.
 
 ```python
-from whatslab.core.types import HandPose, InputSample
-from whatslab.retarget import HandRetargeter
+from py_airglove_sdk.core.types import HandPose, InputSample
+from py_airglove_sdk.retarget import HandRetargeter
 
 r = HandRetargeter("dex:orca", side="right")
 cmd = r.compute(InputSample(hand=HandPose(xr_joints=xr, tracked=True)))   # xr: (26, 8) OpenXR 관절
@@ -200,10 +200,10 @@ cmd.joint_names, cmd.joint_angles
 ## 패키지 구성
 
 ```
-whatslab/
+py_airglove_sdk/
 ├── core/             타입(HandPose, InputSample, HandCommand), Receiver 인터페이스, OpenXR 관절
 ├── receiver/
-│   ├── glove/        AirGloveReceiver (airglove-client, 연결 상태·알람)
+│   ├── glove/        AirGloveReceiver (airgloveclient_sdk, 연결 상태·알람)
 │   └── webxr/        WebXRHandReceiver, websockets 서버, TLS 인증서, 헤드셋 페이지
 ├── retarget/
 │   ├── retargeter.py HandRetargeter, Engine Protocol
@@ -231,8 +231,8 @@ pycodestyle·pep8-naming·isort·pyflakes, 줄 길이 99).
 
 ```bash
 uv build --wheel --out-dir dist
-uv run --no-project --with dist/whatslab_sdk-1.0.0-py3-none-any.whl python site/build.py \
-    --repo ../dexterous-hand-urdf --wheel dist/whatslab_sdk-1.0.0-py3-none-any.whl
+uv run --no-project --with dist/py_airglove_sdk-1.0.0-py3-none-any.whl python site/build.py \
+    --repo ../dexterous-hand-urdf --wheel dist/py_airglove_sdk-1.0.0-py3-none-any.whl
 python -m http.server -d _site
 ```
 
@@ -244,10 +244,10 @@ python -m http.server -d _site
 
 ## 감사의 말
 
-whatslab 은 훌륭한 오픈소스 위에 만들었습니다:
+Py_AirGlove_SDK 은 훌륭한 오픈소스 위에 만들었습니다:
 [Pinocchio](https://github.com/stack-of-tasks/pinocchio)(테스트의 기준 기구학),
 [dex-retargeting](https://github.com/dexsuite/dex-retargeting)(DexPilot 손 리타게팅, MIT — DexPilot 엔진의
-최적화기는 이것을 numpy 로 옮긴 것이다. [THIRD_PARTY_LICENSE](src/whatslab/retarget/dex/THIRD_PARTY_LICENSE) 참고),
+최적화기는 이것을 numpy 로 옮긴 것이다. [THIRD_PARTY_LICENSE](src/py_airglove_sdk/retarget/dex/THIRD_PARTY_LICENSE) 참고),
 [viser](https://github.com/nerfstudio-project/viser)(웹 3D 시각화).
 
 ## 라이선스

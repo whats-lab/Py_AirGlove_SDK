@@ -5,7 +5,7 @@ from typing import List, Optional, Sequence, Tuple
 import numpy as np
 from scipy.optimize import OptimizeResult, minimize
 
-from whatslab.kinematics import Kinematics
+from py_airglove_sdk.kinematics import Kinematics
 
 DEXPILOT_HUBER_DELTA = 0.03
 DEXPILOT_ETA1 = 1e-4

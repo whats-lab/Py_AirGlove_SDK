@@ -9,11 +9,11 @@ import pytest
 import yaml
 from scipy.spatial.transform import Rotation
 
-from whatslab.core.constants import OPENXR26_TO_HAND21, OPENXR_TO_HAND21_AXES
-from whatslab.core.types import HandPose, InputSample
-from whatslab.kinematics import Kinematics
-from whatslab.paths import models_root
-from whatslab.retarget import (
+from py_airglove_sdk.core.constants import OPENXR26_TO_HAND21, OPENXR_TO_HAND21_AXES
+from py_airglove_sdk.core.types import HandPose, InputSample
+from py_airglove_sdk.kinematics import Kinematics
+from py_airglove_sdk.paths import models_root
+from py_airglove_sdk.retarget import (
     DexEngine,
     DexHandConfig,
     Engine,
@@ -22,8 +22,8 @@ from whatslab.retarget import (
     mirror_xr_joints,
     xr_to_mano,
 )
-from whatslab.retarget.dex import mano_palm_frame, resolve_hand_config, xr_wrist_positions
-from whatslab.retarget.dex.optimizer import (
+from py_airglove_sdk.retarget.dex import mano_palm_frame, resolve_hand_config, xr_wrist_positions
+from py_airglove_sdk.retarget.dex.optimizer import (
     DEXPILOT_ETA1,
     DEXPILOT_PAIR_WEIGHT,
     DEXPILOT_SECOND_PAIR_DIST,
@@ -514,8 +514,8 @@ def test_sdk_import_does_not_import_torch():
     _require_urdf("orca_right")
     code = (
         "import sys\n"
-        "import whatslab, whatslab.hand, whatslab.retarget\n"
-        "from whatslab.retarget import DexEngine\n"
+        "import py_airglove_sdk, py_airglove_sdk.hand, py_airglove_sdk.retarget\n"
+        "from py_airglove_sdk.retarget import DexEngine\n"
         "DexEngine('orca_right')\n"
         "heavy = ('torch', 'dex_retargeting', 'yourdfpy', 'trimesh')\n"
         "bad = [m for m in heavy if m in sys.modules]\n"

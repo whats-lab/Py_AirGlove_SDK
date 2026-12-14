@@ -2,7 +2,7 @@
 
 # 기여 가이드
 
-whatslab-sdk 에 코드를 넣기 전에 읽을 규칙과 그 이유. 설치·사용법은 [README](README.ko.md),
+py_airglove_sdk 에 코드를 넣기 전에 읽을 규칙과 그 이유. 설치·사용법은 [README](README.ko.md),
 공개 심볼은 [API.md](docs/API.md) 에 있다.
 
 ## 범위
@@ -17,7 +17,7 @@ whatslab-sdk 에 코드를 넣기 전에 읽을 규칙과 그 이유. 설치·�
 
 ## SDK 가 기준이다
 
-API 는 이 저장소가 정한다. SDK 를 쓰는 저장소(whatslab-ros2 등)가 SDK 에 맞춘다.
+API 는 이 저장소가 정한다. SDK 를 쓰는 저장소(Ros2_AirGlove_SDK 등)가 SDK 에 맞춘다.
 특정 소비자 하나를 위해 SDK 에 호환 코드·옵션·별칭을 남기지 않는다. 깨지는 변경이면 커밋 제목에 `!` 를 붙이고
 소비자 쪽을 고친다.
 

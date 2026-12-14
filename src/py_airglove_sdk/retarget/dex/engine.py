@@ -9,9 +9,9 @@ import numpy as np
 import yaml
 from scipy.spatial.transform import Rotation
 
-from whatslab.core.constants import SIDES
-from whatslab.kinematics import Kinematics, coupling_overrides, parse_couplings
-from whatslab.paths import configs_root, models_root
+from py_airglove_sdk.core.constants import SIDES
+from py_airglove_sdk.kinematics import Kinematics, coupling_overrides, parse_couplings
+from py_airglove_sdk.paths import configs_root, models_root
 
 from ..retargeter import DEX_PREFIX
 from .optimizer import RetargetOptimizer, dexpilot_pairs

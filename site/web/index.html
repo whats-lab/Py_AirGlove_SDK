@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>whatslab-sdk hand preview</title>
-<meta name="description" content="Browse the dexterous robot hands supported by whatslab-sdk and watch each one follow a human hand with DexPilot retargeting.">
+<title>py_airglove_sdk hand preview</title>
+<meta name="description" content="Browse the dexterous robot hands supported by py_airglove_sdk and watch each one follow a human hand with DexPilot retargeting.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@
 <aside id="sidebar" class="sidebar">
   <div class="side-head">
     <a class="logo" href="#intro"><picture><source srcset="assets/logo/whatslab-logo-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp"><source srcset="assets/logo/whatslab-logo.webp" type="image/webp"><img src="assets/logo/whatslab-logo.png" alt="WHATs LAB" width="180" height="39"></picture></a>
-    <p class="brand-sub" data-i18n="sub">whatslab-sdk · Dexterous hand preview</p>
+    <p class="brand-sub" data-i18n="sub">py_airglove_sdk · Dexterous hand preview</p>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="ko">한국어</button>
@@ -69,12 +69,12 @@
     <section class="prose" aria-labelledby="use-title">
       <h2 id="use-title" data-i18n="use.title"></h2>
       <p data-i18n="use.install"></p>
-      <pre class="code"><code data-lang="sh" data-sdk>uv pip install &quot;whatslab-sdk[hand] @ git+https://github.com/whats-lab/Py_AirGlove_SDK.git@v{sdk}&quot;</code></pre>
+      <pre class="code"><code data-lang="sh" data-sdk>uv pip install &quot;py_airglove_sdk[hand] @ git+https://github.com/whats-lab/Py_AirGlove_SDK.git@v{sdk}&quot;</code></pre>
       <p data-i18n="use.retarget"></p>
       <pre class="code"><code>import numpy as np
 
-from whatslab.core.types import HandPose, InputSample
-from whatslab.retarget import HandRetargeter
+from py_airglove_sdk.core.types import HandPose, InputSample
+from py_airglove_sdk.retarget import HandRetargeter
 
 xr_joints = np.load(&quot;xr_joints.npy&quot;)
 

@@ -4,8 +4,8 @@ import os
 import numpy as np
 import pytest
 
-from whatslab.kinematics import Kinematics
-from whatslab.paths import models_root
+from py_airglove_sdk.kinematics import Kinematics
+from py_airglove_sdk.paths import models_root
 
 pin = pytest.importorskip("pinocchio")
 

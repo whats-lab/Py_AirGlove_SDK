@@ -4,9 +4,9 @@ import numpy as np
 import pytest
 from test_hand_dex import _fd_check, _require_urdf, synthetic_right_hand
 
-from whatslab.kinematics import Kinematics, coupling_overrides, parse_couplings
-from whatslab.paths import models_root
-from whatslab.retarget.dex import DexEngine, DexHandConfig
+from py_airglove_sdk.kinematics import Kinematics, coupling_overrides, parse_couplings
+from py_airglove_sdk.paths import models_root
+from py_airglove_sdk.retarget.dex import DexEngine, DexHandConfig
 
 CHAIN = """<robot name="c">
   <link name="base"/><link name="a"/><link name="b"/><link name="c"/><link name="tip"/>

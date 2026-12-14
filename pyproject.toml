@@ -3,7 +3,7 @@ requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "whatslab-sdk"
+name = "py_airglove_sdk"
 version = "1.0.0"
 description = "WHATs LAB hand SDK — glove / hand-tracking input and robot-hand retargeting (ROS-independent)"
 readme = "README.md"
@@ -21,11 +21,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-receiver = ["airglove-client @ git+https://github.com/whats-lab/AirGloveClient_SDK.git@v1.0.0#subdirectory=python"]
+receiver = ["airgloveclient_sdk @ git+https://github.com/whats-lab/AirGloveClient_SDK.git@v1.0.0#subdirectory=python"]
 hand     = ["dexhand-description @ git+https://github.com/whats-lab/dexterous-hand-urdf.git@v1.0.0"]
 viz      = ["viser", "trimesh", "pycollada"]
 webxr    = ["websockets>=13", "cryptography"]
-all      = ["whatslab-sdk[receiver,hand,viz,webxr]"]
+all      = ["py_airglove_sdk[receiver,hand,viz,webxr]"]
 dev      = ["pytest", "pin>=2.7"]
 
 [tool.setuptools]
@@ -33,13 +33,13 @@ include-package-data = false
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["whatslab*"]
+include = ["py_airglove_sdk*"]
 
 [tool.setuptools.package-data]
-whatslab = ["configs/**", "receiver/webxr/static/*.html", "retarget/dex/THIRD_PARTY_LICENSE"]
+py_airglove_sdk = ["configs/**", "receiver/webxr/static/*.html", "retarget/dex/THIRD_PARTY_LICENSE"]
 
 [tool.setuptools.exclude-package-data]
-whatslab = ["**/__pycache__/**", "**/*.py[cod]"]
+py_airglove_sdk = ["**/__pycache__/**", "**/*.py[cod]"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -52,5 +52,5 @@ target-version = "py310"
 select = ["E", "W", "F", "I", "N"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["whatslab"]
+known-first-party = ["py_airglove_sdk"]
 known-local-folder = ["conftest", "test_webxr_receiver"]

@@ -7,7 +7,7 @@ import time
 
 import numpy as np
 
-from whatslab.hand import HandModel
+from py_airglove_sdk.hand import HandModel
 
 
 def main():
@@ -34,7 +34,7 @@ def main():
 
     viz_robot = None
     if args.viz:
-        from whatslab.viz import HandViz
+        from py_airglove_sdk.viz import HandViz
 
         viz_robot = HandViz(
             ctrl.engine.urdf_path, ctrl.engine.robot_joint_names, root_path="/robot_hand"

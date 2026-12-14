@@ -8,10 +8,10 @@ from dataclasses import dataclass
 from typing import Optional
 
 import numpy as np
-from airglove_client import JOINT_NAMES, Client, Side
+from airgloveclient_sdk import JOINT_NAMES, Client, Side
 
-from whatslab.core.constants import FINGER_COUNT, OPENXR26_TO_HAND21, XR_JOINT_NAMES
-from whatslab.core.types import HandPose, InputSample
+from py_airglove_sdk.core.constants import FINGER_COUNT, OPENXR26_TO_HAND21, XR_JOINT_NAMES
+from py_airglove_sdk.core.types import HandPose, InputSample
 
 _log = logging.getLogger(__name__)
 
@@ -20,7 +20,7 @@ GLOVE_CLIENT_PORT = 4042
 GLOVE_TARGET_IP = "127.0.0.1"
 
 if tuple(JOINT_NAMES) != XR_JOINT_NAMES:
-    raise ImportError("airglove_client JOINT_NAMES 가 OpenXR 26관절 순서와 다르다")
+    raise ImportError("airgloveclient_sdk JOINT_NAMES 가 OpenXR 26관절 순서와 다르다")
 
 HAPTIC_LEVEL_MAX = 3
 OPENXR_STALE_TIMEOUT = 0.2
@@ -98,7 +98,7 @@ class AirGloveReceiver:
             version = Client.version()
             if _library_version(version) < MIN_LIBRARY_VERSION:
                 _log.warning(
-                    "airglove_client 네이티브 라이브러리 %s 는 Spine 프로토콜 %d 이전 — "
+                    "airgloveclient_sdk 네이티브 라이브러리 %s 는 Spine 프로토콜 %d 이전 — "
                     "0.4.0 이상이 필요하다(AIRGLOVE_CLIENT_LIBRARY)",
                     version, SPINE_PROTOCOL)
             client = Client(
