@@ -12,7 +12,12 @@ from py_airglove_sdk.retarget.dex import (
     mirror_xr_joints,
     resolve_hand_config,
 )
-from py_airglove_sdk.retarget.dex.posture import FEATURES, human_angles, parse_posture, spread_joints
+from py_airglove_sdk.retarget.dex.posture import (
+    FEATURES,
+    human_angles,
+    parse_posture,
+    spread_joints,
+)
 
 DATA = os.path.join(os.path.dirname(__file__), "data")
 RP_CONFIG = os.path.join(DATA, "dg5f_s_robotplatform.yaml")

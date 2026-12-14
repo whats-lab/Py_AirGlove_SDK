@@ -13,7 +13,12 @@ from scipy.spatial.transform import Rotation
 
 import py_airglove_sdk.receiver
 import py_airglove_sdk.receiver.glove
-from py_airglove_sdk.core.constants import XR_JOINT_COUNT, XR_JOINT_FIELDS, XR_JOINT_NAMES, XR_WRIST
+from py_airglove_sdk.core.constants import (
+    XR_JOINT_COUNT,
+    XR_JOINT_FIELDS,
+    XR_JOINT_NAMES,
+    XR_WRIST,
+)
 from py_airglove_sdk.core.interfaces import Receiver
 from py_airglove_sdk.hand import HandModel
 from py_airglove_sdk.receiver.glove import airglove

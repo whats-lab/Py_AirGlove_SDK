@@ -163,7 +163,11 @@ def canonical_joints(xr_seq, mirror, as_side):
     from scipy.spatial.transform import Rotation
 
     from py_airglove_sdk.core.constants import OPENXR_TO_HAND21_AXES, XR_WRIST
-    from py_airglove_sdk.retarget.dex.preprocess import mano_palm_frame, mirror_xr_joints, xr_to_mano
+    from py_airglove_sdk.retarget.dex.preprocess import (
+        mano_palm_frame,
+        mirror_xr_joints,
+        xr_to_mano,
+    )
 
     quats, positions = [], []
     for xr in xr_seq:
