@@ -6,7 +6,7 @@ from typing import Dict, Optional, Sequence, Tuple
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from whatslab.kinematics import Kinematics
+from py_airglove_sdk.kinematics import Kinematics
 
 from .preprocess import palm_frame
 

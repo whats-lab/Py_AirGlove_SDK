@@ -1,7 +1,7 @@
 import sys
 import types
 
-from whatslab import paths
+from py_airglove_sdk import paths
 
 
 def _fake_description(monkeypatch, share, cache):

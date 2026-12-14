@@ -11,8 +11,8 @@ import trimesh
 import viser
 from scipy.spatial.transform import Rotation
 
-from whatslab.kinematics import Kinematics, origin_matrix
-from whatslab.paths import mesh_urdf, models_root
+from py_airglove_sdk.kinematics import Kinematics, origin_matrix
+from py_airglove_sdk.paths import mesh_urdf, models_root
 
 _log = logging.getLogger(__name__)
 

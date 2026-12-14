@@ -5,14 +5,19 @@ import pytest
 import yaml
 from test_hand_dex import _fd_check, _require_urdf, hand_for, synthetic_right_hand
 
-from whatslab.retarget.dex import (
+from py_airglove_sdk.retarget.dex import (
     DexEngine,
     DexHandConfig,
     hand_config_names,
     mirror_xr_joints,
     resolve_hand_config,
 )
-from whatslab.retarget.dex.posture import FEATURES, human_angles, parse_posture, spread_joints
+from py_airglove_sdk.retarget.dex.posture import (
+    FEATURES,
+    human_angles,
+    parse_posture,
+    spread_joints,
+)
 
 DATA = os.path.join(os.path.dirname(__file__), "data")
 RP_CONFIG = os.path.join(DATA, "dg5f_s_robotplatform.yaml")

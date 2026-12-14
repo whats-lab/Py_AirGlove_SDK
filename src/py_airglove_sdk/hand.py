@@ -3,8 +3,8 @@ from __future__ import annotations
 import time
 from typing import Dict, Optional
 
-from whatslab.core.interfaces import Receiver
-from whatslab.retarget import HandRetargeter
+from py_airglove_sdk.core.interfaces import Receiver
+from py_airglove_sdk.retarget import HandRetargeter
 
 
 class HandModel:
@@ -15,7 +15,7 @@ class HandModel:
         if hand_source is not None and hand_kwargs:
             raise ValueError("hand_source 인스턴스와 hand_kwargs 는 함께 줄 수 없다")
         if hand_source is None:
-            from whatslab.receiver.glove.airglove import AirGloveReceiver
+            from py_airglove_sdk.receiver.glove.airglove import AirGloveReceiver
 
             hand_source = AirGloveReceiver(**(hand_kwargs or {}))
         self.side = side

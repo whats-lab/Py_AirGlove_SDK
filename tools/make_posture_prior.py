@@ -6,8 +6,8 @@ import sys
 import numpy as np
 import yaml
 
-from whatslab.retarget.dex import DexEngine, hand_config_names, resolve_hand_config
-from whatslab.retarget.dex.posture import POSTURE_KEY, AbductionSpec, spread_joints
+from py_airglove_sdk.retarget.dex import DexEngine, hand_config_names, resolve_hand_config
+from py_airglove_sdk.retarget.dex.posture import POSTURE_KEY, AbductionSpec, spread_joints
 
 FINGERS = ("thumb", "index", "middle", "ring", "little")
 FLEX_SLOTS = {1: [{"mcp": 1.0}], 2: [{"mcp": 1.0}, {"pip": 1.0, "dip": 0.5}],

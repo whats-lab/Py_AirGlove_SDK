@@ -5,7 +5,7 @@ from typing import List, Optional, Protocol, Sequence, runtime_checkable
 
 import numpy as np
 
-from whatslab.core.types import HandCommand, HandPose, InputSample
+from py_airglove_sdk.core.types import HandCommand, HandPose, InputSample
 
 _log = logging.getLogger(__name__)
 

@@ -8,16 +8,21 @@ import time
 
 import numpy as np
 import pytest
-from airglove_client import AirGloveError, Client, DeviceStatus, HandFrame, Side
+from airgloveclient_sdk import AirGloveError, Client, DeviceStatus, HandFrame, Side
 from scipy.spatial.transform import Rotation
 
-import whatslab.receiver
-import whatslab.receiver.glove
-from whatslab.core.constants import XR_JOINT_COUNT, XR_JOINT_FIELDS, XR_JOINT_NAMES, XR_WRIST
-from whatslab.core.interfaces import Receiver
-from whatslab.hand import HandModel
-from whatslab.receiver.glove import airglove
-from whatslab.receiver.glove.airglove import (
+import py_airglove_sdk.receiver
+import py_airglove_sdk.receiver.glove
+from py_airglove_sdk.core.constants import (
+    XR_JOINT_COUNT,
+    XR_JOINT_FIELDS,
+    XR_JOINT_NAMES,
+    XR_WRIST,
+)
+from py_airglove_sdk.core.interfaces import Receiver
+from py_airglove_sdk.hand import HandModel
+from py_airglove_sdk.receiver.glove import airglove
+from py_airglove_sdk.receiver.glove.airglove import (
     AirGloveReceiver,
     haptic_levels,
 )
@@ -109,8 +114,8 @@ def _started(**kw):
 
 
 def test_exports_and_protocol():
-    assert whatslab.receiver.AirGloveReceiver is AirGloveReceiver
-    assert whatslab.receiver.glove.AirGloveReceiver is AirGloveReceiver
+    assert py_airglove_sdk.receiver.AirGloveReceiver is AirGloveReceiver
+    assert py_airglove_sdk.receiver.glove.AirGloveReceiver is AirGloveReceiver
     assert isinstance(AirGloveReceiver(), Receiver)
     assert XR_JOINT_NAMES[0] == "palm" and XR_JOINT_NAMES[XR_WRIST] == "wrist"
     assert len(XR_JOINT_NAMES) == XR_JOINT_COUNT == 26
@@ -315,7 +320,7 @@ def _core_files():
     if not (os.path.exists(replayer) and os.path.exists(capture)):
         pytest.skip(f"{CORE_ENV}={core} 에 Spine 리플레이어/캡처 없음")
     if _library_version(Client.version()) < MIN_LIBRARY:
-        pytest.skip(f"airglove_client {Client.version()} 는 Spine 프로토콜 3 이전 — "
+        pytest.skip(f"airgloveclient_sdk {Client.version()} 는 Spine 프로토콜 3 이전 — "
                     "0.4.0 이상 라이브러리(AIRGLOVE_CLIENT_LIBRARY)가 필요")
     return replayer, capture
 

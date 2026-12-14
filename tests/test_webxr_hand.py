@@ -6,12 +6,12 @@ import pytest
 from scipy.spatial.transform import Rotation
 from websockets.sync.client import connect
 
-from whatslab.core.constants import XR_JOINT_COUNT, XR_JOINT_FIELDS
-from whatslab.receiver.webxr import (
+from py_airglove_sdk.core.constants import XR_JOINT_COUNT, XR_JOINT_FIELDS
+from py_airglove_sdk.receiver.webxr import (
     WebXRHandReceiver,
     webxr_hand_to_openxr26,
 )
-from whatslab.receiver.webxr.hand import WEBXR_MIDDLE_METACARPAL, WEBXR_MIDDLE_PROXIMAL
+from py_airglove_sdk.receiver.webxr.hand import WEBXR_MIDDLE_METACARPAL, WEBXR_MIDDLE_PROXIMAL
 
 from test_webxr_receiver import _wait
 
@@ -110,7 +110,7 @@ def test_hand_roundtrip_over_socket(running):
 def test_page_requests_hand_tracking():
     import pathlib
 
-    from whatslab.receiver import webxr
+    from py_airglove_sdk.receiver import webxr
 
     html = (pathlib.Path(webxr.__file__).parent / "static" / "index.html").read_text(
         encoding="utf-8"
@@ -146,18 +146,18 @@ def test_failed_start_leaves_no_server_reference():
     assert not srv.is_running
 
 
-def test_webxr_path_imports_without_airglove_client():
+def test_webxr_path_imports_without_airgloveclient_sdk():
     import subprocess
     import sys
 
     code = (
-        "import sys; sys.modules['airglove_client'] = None\n"
-        "from whatslab.hand import HandModel\n"
-        "from whatslab.receiver import WebXRHandReceiver\n"
-        "from whatslab.receiver import *\n"
-        "from whatslab.hand import *\n"
+        "import sys; sys.modules['airgloveclient_sdk'] = None\n"
+        "from py_airglove_sdk.hand import HandModel\n"
+        "from py_airglove_sdk.receiver import WebXRHandReceiver\n"
+        "from py_airglove_sdk.receiver import *\n"
+        "from py_airglove_sdk.hand import *\n"
         "sys.modules['pinocchio'] = None\n"
-        "from whatslab.retarget import *\n"
+        "from py_airglove_sdk.retarget import *\n"
     )
     proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
                           timeout=60)

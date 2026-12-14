@@ -162,8 +162,12 @@ def load_clip(path):
 def canonical_joints(xr_seq, mirror, as_side):
     from scipy.spatial.transform import Rotation
 
-    from whatslab.core.constants import OPENXR_TO_HAND21_AXES, XR_WRIST
-    from whatslab.retarget.dex.preprocess import mano_palm_frame, mirror_xr_joints, xr_to_mano
+    from py_airglove_sdk.core.constants import OPENXR_TO_HAND21_AXES, XR_WRIST
+    from py_airglove_sdk.retarget.dex.preprocess import (
+        mano_palm_frame,
+        mirror_xr_joints,
+        xr_to_mano,
+    )
 
     quats, positions = [], []
     for xr in xr_seq:
@@ -180,7 +184,7 @@ def canonical_joints(xr_seq, mirror, as_side):
 
 
 def canonical_skeleton(xr_seq, mirror, as_side):
-    from whatslab.core.constants import OPENXR26_TO_HAND21
+    from py_airglove_sdk.core.constants import OPENXR26_TO_HAND21
 
     return canonical_joints(xr_seq, mirror, as_side)[1][:, list(OPENXR26_TO_HAND21)]
 
@@ -262,7 +266,7 @@ def wrist_now(tf, kin, frame):
 
 
 def solve_hand(job):
-    from whatslab.retarget.dex import DexEngine
+    from py_airglove_sdk.retarget.dex import DexEngine
 
     hid, side, config, clips_path = job
     clips = dict(np.load(clips_path, allow_pickle=True).item())
@@ -348,7 +352,7 @@ def main():
         return
 
     os.environ["WHATSLAB_MODELS_ROOT"] = str(hands_root)
-    from whatslab.paths import configs_root
+    from py_airglove_sdk.paths import configs_root
 
     out = args.out
     if out.exists():

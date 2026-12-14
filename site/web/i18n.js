@@ -1,18 +1,18 @@
-const SDK = "https://github.com/whats-lab/whatslab-sdk";
+const SDK = "https://github.com/whats-lab/Py_AirGlove_SDK";
 const HANDS = "https://github.com/whats-lab/dexterous-hand-urdf";
 const link = (href, text) => `<a href="${href}" rel="noopener">${text}</a>`;
 
 const STRINGS = {
   en: {
-    "title": "whatslab-sdk hand preview",
-    "sub": "whatslab-sdk · Dexterous hand preview",
+    "title": "py_airglove_sdk hand preview",
+    "sub": "py_airglove_sdk · Dexterous hand preview",
     "menu": "Menu",
     "nav.intro": "Intro",
     "nav.hands": "Hands",
     "nav.about": "About",
     "search": "Search name, maker, license",
     "intro.title": "Dexterous hands you can teleoperate",
-    "intro.p1": `This site is built with ${link(SDK, "whatslab-sdk")} by WHATs LAB Corp. The hands are collected in ${link(HANDS, "dexterous-hand-urdf")} from each maker's official repository. Every hand shown here can be teleoperated with whatslab-sdk: DexPilot retargeting from OpenXR hand tracking or an AirGlove.`,
+    "intro.p1": `This site is built with ${link(SDK, "py_airglove_sdk")} by WHATs LAB Corp. The hands are collected in ${link(HANDS, "dexterous-hand-urdf")} from each maker's official repository. Every hand shown here can be teleoperated with py_airglove_sdk: DexPilot retargeting from OpenXR hand tracking or an AirGlove.`,
     "intro.p2": "Pick a hand under Hands in the sidebar to watch it follow a human hand through {motions} synthetic motions, retargeted ahead of time with the DexPilot config bundled in the SDK.",
     "how.title": "How the retargeting works",
     "how.items": [
@@ -32,7 +32,7 @@ const STRINGS = {
       `URDFs come from each maker's or lab's official repository and are collected, with any fixes listed in each hand's <span class="mono">PATCHES.txt</span>, in ${link(HANDS, "dexterous-hand-urdf")}. Every hand page links its source repository, commit, license and license files.`,
       "Meshes are not rehosted. Your browser downloads the upstream originals at a pinned commit, so the first visit to a hand can take a while (a few MB to tens of MB, shown on each hand page); after that the browser cache makes it fast.",
       "Human hand model: Meta OpenXR hand (Oculus SDK License), from AirGlove SDK.",
-      `Retargeting runs in ${link(SDK, "whatslab-sdk")} {sdk}, which supports the {hands} hands shown here with a bundled DexPilot config for each.`,
+      `Retargeting runs in ${link(SDK, "py_airglove_sdk")} {sdk}, which supports the {hands} hands shown here with a bundled DexPilot config for each.`,
     ],
     "speed": "Speed",
     "right": "Right",
@@ -65,8 +65,8 @@ const STRINGS = {
     "files": "Files",
     "usehand": "Use this hand",
     "note.mirrored": "This repository has no {side} model of this hand. The {other} model is shown, driven by the mirrored motion.",
-    "note.offline": "Joint angles are precomputed offline with whatslab-sdk DexPilot retargeting (config <span class=\"mono\">{config}</span>) from synthetic hand motions.",
-    "note.noconfig": "whatslab-sdk has no retargeting config for this hand yet, so only the model is shown.",
+    "note.offline": "Joint angles are precomputed offline with py_airglove_sdk DexPilot retargeting (config <span class=\"mono\">{config}</span>) from synthetic hand motions.",
+    "note.noconfig": "py_airglove_sdk has no retargeting config for this hand yet, so only the model is shown.",
     "note.unclear": "License unclear upstream. Included for non-commercial research use; see the folder's license notes.",
     "side.right": "right",
     "side.left": "left",
@@ -85,15 +85,15 @@ const STRINGS = {
     "engine.nowheel": "not included in this build",
   },
   ko: {
-    "title": "whatslab-sdk 손 미리보기",
-    "sub": "whatslab-sdk · 로봇 손 미리보기",
+    "title": "py_airglove_sdk 손 미리보기",
+    "sub": "py_airglove_sdk · 로봇 손 미리보기",
     "menu": "메뉴",
     "nav.intro": "소개",
     "nav.hands": "손 목록",
     "nav.about": "정보",
     "search": "이름, 제조사, 라이선스 검색",
     "intro.title": "원격 조종할 수 있는 로봇 손",
-    "intro.p1": `이 사이트는 주식회사 왓츠랩(WHATs LAB Corp)의 ${link(SDK, "whatslab-sdk")}로 만들었습니다. 손은 각 제조사의 공식 저장소에서 가져와 ${link(HANDS, "dexterous-hand-urdf")}에 모았습니다. 여기 있는 모든 손은 whatslab-sdk 로 원격 조종할 수 있습니다. OpenXR 손 추적이나 AirGlove 입력을 DexPilot 으로 리타게팅합니다.`,
+    "intro.p1": `이 사이트는 주식회사 왓츠랩(WHATs LAB Corp)의 ${link(SDK, "py_airglove_sdk")}로 만들었습니다. 손은 각 제조사의 공식 저장소에서 가져와 ${link(HANDS, "dexterous-hand-urdf")}에 모았습니다. 여기 있는 모든 손은 py_airglove_sdk 로 원격 조종할 수 있습니다. OpenXR 손 추적이나 AirGlove 입력을 DexPilot 으로 리타게팅합니다.`,
     "intro.p2": "사이드바의 손 목록에서 손을 고르면 사람 손을 따라 움직이는 모습을 볼 수 있습니다. 합성 동작 {motions}가지를 SDK 에 동봉된 DexPilot 설정으로 미리 리타게팅한 것입니다.",
     "how.title": "리타게팅 방법",
     "how.items": [
@@ -113,7 +113,7 @@ const STRINGS = {
       `URDF 는 각 제조사나 연구실의 공식 저장소에서 가져와 ${link(HANDS, "dexterous-hand-urdf")}에 모았고, 고친 내용은 손마다 <span class="mono">PATCHES.txt</span> 에 적었습니다. 손 페이지마다 원본 저장소, 커밋, 라이선스와 라이선스 파일을 연결해 두었습니다.`,
       "메시는 다시 올리지 않습니다. 브라우저가 고정된 커밋의 업스트림 원본을 직접 받으므로 손을 처음 열 때는 시간이 걸릴 수 있습니다(손마다 수 MB~수십 MB, 손 페이지에 표시). 두 번째부터는 브라우저 캐시 덕분에 빠릅니다.",
       "사람 손 모델: Meta OpenXR hand(Oculus SDK License), AirGlove SDK 에서 가져왔습니다.",
-      `리타게팅은 ${link(SDK, "whatslab-sdk")} {sdk} 에서 돌아갑니다. 여기 있는 손 {hands}개를 지원하고 손마다 DexPilot 설정을 동봉합니다.`,
+      `리타게팅은 ${link(SDK, "py_airglove_sdk")} {sdk} 에서 돌아갑니다. 여기 있는 손 {hands}개를 지원하고 손마다 DexPilot 설정을 동봉합니다.`,
     ],
     "speed": "속도",
     "right": "오른손",
@@ -146,8 +146,8 @@ const STRINGS = {
     "files": "파일",
     "usehand": "이 손 사용하기",
     "note.mirrored": "이 저장소에는 이 손의 {side} 모델이 없습니다. {other} 모델을 거울상 동작으로 보여 줍니다.",
-    "note.offline": "관절각은 합성 손 동작을 whatslab-sdk DexPilot 리타게팅(설정 <span class=\"mono\">{config}</span>)으로 미리 계산한 값입니다.",
-    "note.noconfig": "whatslab-sdk 에 이 손의 리타게팅 설정이 아직 없어 모델만 보여 줍니다.",
+    "note.offline": "관절각은 합성 손 동작을 py_airglove_sdk DexPilot 리타게팅(설정 <span class=\"mono\">{config}</span>)으로 미리 계산한 값입니다.",
+    "note.noconfig": "py_airglove_sdk 에 이 손의 리타게팅 설정이 아직 없어 모델만 보여 줍니다.",
     "note.unclear": "업스트림 라이선스가 불분명합니다. 비상업 연구용으로 포함했으며, 폴더의 라이선스 안내를 확인해 주세요.",
     "side.right": "오른손",
     "side.left": "왼손",

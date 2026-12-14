@@ -1,6 +1,6 @@
-from whatslab.core.constants import XR_JOINT_COUNT
-from whatslab.core.interfaces import Receiver
-from whatslab.core.types import HandCommand, HandPose, InputSample
+from py_airglove_sdk.core.constants import XR_JOINT_COUNT
+from py_airglove_sdk.core.interfaces import Receiver
+from py_airglove_sdk.core.types import HandCommand, HandPose, InputSample
 
 
 def test_input_sample_defaults():

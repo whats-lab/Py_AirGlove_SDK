@@ -10,8 +10,8 @@ import urllib.request
 import pytest
 from websockets.sync.client import connect
 
-from whatslab.receiver.webxr import WebXRHandReceiver
-from whatslab.receiver.webxr.ws_server import _STATIC_DIR, WebXRServer
+from py_airglove_sdk.receiver.webxr import WebXRHandReceiver
+from py_airglove_sdk.receiver.webxr.ws_server import _STATIC_DIR, WebXRServer
 
 
 def _wait(fn, timeout=3.0):
@@ -24,7 +24,7 @@ def _wait(fn, timeout=3.0):
 
 
 def _cert(tmp_path):
-    from whatslab.receiver.webxr.tls import ensure_cert
+    from py_airglove_sdk.receiver.webxr.tls import ensure_cert
     return ensure_cert(cache_dir=tmp_path)
 
 
@@ -138,7 +138,7 @@ def test_tls_cert_covers_preferred_ip(tmp_path):
 
     from cryptography import x509
 
-    from whatslab.receiver.webxr.tls import preferred_ip
+    from py_airglove_sdk.receiver.webxr.tls import preferred_ip
     cert, key = _cert(tmp_path)
     assert os.path.isfile(cert) and os.path.isfile(key)
     assert oct(os.stat(key).st_mode & 0o777) == "0o600"
@@ -196,7 +196,7 @@ class _UdpSocket:
 
 
 def test_preferred_ip_is_the_routed_source_address(monkeypatch):
-    from whatslab.receiver.webxr import tls
+    from py_airglove_sdk.receiver.webxr import tls
     monkeypatch.setattr(tls.socket, "socket", lambda *a: _UdpSocket(0, "172.20.1.5"))
     assert tls.preferred_ip() == "172.20.1.5"
     monkeypatch.setattr(tls.socket, "socket", lambda *a: _UdpSocket(101, ""))
@@ -204,7 +204,7 @@ def test_preferred_ip_is_the_routed_source_address(monkeypatch):
 
 
 def test_tls_url_uses_lan_ip_not_localhost(tmp_path, running):
-    from whatslab.receiver.webxr.tls import preferred_ip
+    from py_airglove_sdk.receiver.webxr.tls import preferred_ip
     cert, key = _cert(tmp_path)
     rx = running(WebXRHandReceiver(port=0, tls=True, certfile=cert, keyfile=key))
     assert rx.url.startswith(f"https://{preferred_ip()}:")

@@ -1,6 +1,6 @@
-# whatslab API
+# Py_AirGlove_SDK API
 
-공개 API 목록. import 루트는 `whatslab` (PEP 420 네임스페이스). 시그니처는 소스에서
+공개 API 목록. import 루트는 `py_airglove_sdk` (PEP 420 네임스페이스). 시그니처는 소스에서
 추출한 것이며 `self` 는 생략한다. 개념·사용 흐름은 [README](../README.md) 참고.
 
 의존 규칙: `core ← receiver`, `core·paths ← retarget`, `core·receiver·retarget ← hand`.
@@ -12,10 +12,10 @@
 
 ---
 
-## whatslab.hand — 손 하나를 돌리는 최상위 API
+## py_airglove_sdk.hand — 손 하나를 돌리는 최상위 API
 
 ```python
-from whatslab.hand import HandModel
+from py_airglove_sdk.hand import HandModel
 m = HandModel("dex:orca", side="right")   # 기본 입력 = AirGloveReceiver
 m.start()
 q = m.get_q()          # {"right": {관절: rad}} — 추적이 끊긴 틱에는 {"right": {}}
@@ -29,10 +29,10 @@ q = m.get_q()          # {"right": {관절: rad}} — 추적이 끊긴 틱에는
 | `HandModel.safety` | `SafetyFilter`(또는 `step(q, dt)` 를 가진 객체). 기본 `None`. |
 | `HandModel.retarget`, `HandModel.hand_source`, `HandModel.q` | `HandRetargeter`(`joint_names`, `engine` …), 수신기, 마지막 결과. 햅틱은 `hand_source.send_haptic(side, values)`. |
 
-## whatslab.receiver — 입력 소스 (텔레옵 무관, 단독 사용 가능)
+## py_airglove_sdk.receiver — 입력 소스 (텔레옵 무관, 단독 사용 가능)
 
 ```python
-from whatslab.receiver import AirGloveReceiver, WebXRHandReceiver
+from py_airglove_sdk.receiver import AirGloveReceiver, WebXRHandReceiver
 ```
 
 `side` = 물리적 기기의 좌/우(채널 재해석 금지). 출력은 손목 기준 OpenXR 26관절이다. Quest 는 전용 앱 없이
@@ -41,17 +41,17 @@ from whatslab.receiver import AirGloveReceiver, WebXRHandReceiver
 | 클래스 | `get(side)` → | 설명 |
 |---|---|---|
 | `WebXRHandReceiver(port=8443, listen_ip="0.0.0.0", stale_timeout=0.2, tls=True, certfile=None, keyfile=None)` | `InputSample(hand=HandPose(xr_joints=(26,8)))` | 브라우저 WebXR **핸드트래킹**. WebXR 25관절(OpenXR 26 에서 palm 만 빠진 같은 순서·축)을 받아 palm 을 합성(중지 중수골·근위 중점, 방향 = 중수골 — Spine 과 같은 규칙)하고 손목 기준으로 바꾼다. `url`, `port`, `connected(side)`. `webxr_hand_to_openxr26(joints25)` 로 변환만 쓸 수도 있다. |
-| `AirGloveReceiver(glove_port=4040, listen_ip="127.0.0.1", target_ip="127.0.0.1", client_port=4042, stale_timeout=0.2, pair=1)` | `InputSample(hand=HandPose(xr_joints=(26,8)))` | **현재 Spine**(프로토콜 3) 글러브 수신(아래 「OpenXR 글러브」). `airglove_client.Client` 를 감싼다. `connected(side)`, `send_haptic(side, values)`, `spine_protocol()`, `running`, `frame(side) -> GloveFrame`(seq·수신 시각·age, 신선도 필터 없음), `device_status()`, `alarms()`, `stats()`. |
+| `AirGloveReceiver(glove_port=4040, listen_ip="127.0.0.1", target_ip="127.0.0.1", client_port=4042, stale_timeout=0.2, pair=1)` | `InputSample(hand=HandPose(xr_joints=(26,8)))` | **현재 Spine**(프로토콜 3) 글러브 수신(아래 「OpenXR 글러브」). `airgloveclient_sdk.Client` 를 감싼다. `connected(side)`, `send_haptic(side, values)`, `spine_protocol()`, `running`, `frame(side) -> GloveFrame`(seq·수신 시각·age, 신선도 필터 없음), `device_status()`, `alarms()`, `stats()`. |
 
 공통: `start()`, `stop()`, `get(side) -> InputSample`.
 
 ### OpenXR 글러브 (`AirGloveReceiver`)
 
 ```python
-from whatslab.core.constants import XR_JOINT_NAMES
-from whatslab.receiver.glove import AirGloveReceiver
+from py_airglove_sdk.core.constants import XR_JOINT_NAMES
+from py_airglove_sdk.receiver.glove import AirGloveReceiver
 rx = AirGloveReceiver()      # Spine → 127.0.0.1:4040 수신, 요청·햅틱 → 127.0.0.1:4042
-rx.start()                      # 여기서 airglove_client.Client 를 만든다(포트 독점 바인드)
+rx.start()                      # 여기서 airgloveclient_sdk.Client 를 만든다(포트 독점 바인드)
 s = rx.get("right")
 s.hand.xr_joints                # (26, 8) [qx qy qz qw px py pz radius], 손목 공간
 ```
@@ -60,7 +60,7 @@ s.hand.xr_joints                # (26, 8) [qx qy qz qw px py pz radius], 손목 
 AirGlove-Client `python/README.md` 다. 이 SDK 는 주소·페이로드를 직접 파싱하지 않는다.
 현재 Spine 은 프로토콜 **3**(모든 메시지 첫 인자가 번호 문자열, 손·장치 주소 앞에 `/pair/N`,
 Spine 은 임시 송신 포트에서 `127.0.0.1:4040` 으로 보낸다)이고 이를 말하는 것은
-`airglove_client` 0.4.0 이상이다(`receiver` extra 는 `@v1.0.0` 으로 고정). `start()` 는 라이브러리가 0.4.0 미만이면 경고하고, 첫 하트비트 응답이 프로토콜
+`airgloveclient_sdk` 0.4.0 이상이다(`receiver` extra 는 `@v1.0.0` 으로 고정). `start()` 는 라이브러리가 0.4.0 미만이면 경고하고, 첫 하트비트 응답이 프로토콜
 3 이 아니면 `get()` 이 한 번 경고한다(`spine_protocol()` = 보고된 번호 또는 `None`).
 
 - 생성자 인자 → `Client`: `glove_port` → `listen_port`, `listen_ip` → `listen_address`,
@@ -68,7 +68,7 @@ Spine 은 임시 송신 포트에서 `127.0.0.1:4040` 으로 보낸다)이고 �
   (1 이 기본이라 1 이면 부르지 않는다). `set_stale_threshold` 는 0.4.0 에서 효과가 없어 부르지 않는다.
   **`Client` 는 `start()` 에서 만들고**
   `stop()` 에서 닫는다 — 생성만으로는 포트를 잡지 않는다. 한 포트에 클라이언트는 하나뿐이라
-  두 번째 바인드는 `airglove_client.AirGloveError`.
+  두 번째 바인드는 `airgloveclient_sdk.AirGloveError`.
 - `xr_joints` — 26 OpenXR `XrHandJointEXT` 관절(`XR_JOINT_NAMES`: palm, wrist, thumb
   metacarpal..tip, index..little metacarpal..tip)을 받은 그대로: 손목 공간(손목 = 단위,
   `XR_WRIST` = 1), OpenXR 관절 축(−Z = 뼈 따라 손끝, +Y = 손등, X = Y×Z, 양손 같은
@@ -92,7 +92,7 @@ Spine 은 임시 송신 포트에서 `127.0.0.1:4040` 으로 보낸다)이고 �
 ### WebXR 경로 (`WebXRHandReceiver`)
 
 ```python
-from whatslab.receiver.webxr import WebXRHandReceiver
+from py_airglove_sdk.receiver.webxr import WebXRHandReceiver
 rx = WebXRHandReceiver()                 # 기본이 무선 = 자체 서명 HTTPS, 포트 8443
 rx.start()                               # 정적 페이지 + WebSocket 을 같은 포트에서 연다
 print(rx.url)                            # https://192.168.1.88:8443/
@@ -121,10 +121,10 @@ print(rx.url)                            # https://192.168.1.88:8443/
   메시지가 JSON 객체가 아니거나 처리 중 예외가 나면 그 연결만 닫히고(로그), 페이지가 다시 붙는다.
   ping·무응답 끊기는 라이브러리 기본값(20 s)이다.
 
-## whatslab.retarget — 손 리타게팅
+## py_airglove_sdk.retarget — 손 리타게팅
 
 ```python
-from whatslab.retarget import HandRetargeter, DexEngine
+from py_airglove_sdk.retarget import HandRetargeter, DexEngine
 ```
 
 입력은 `HandPose.xr_joints` `(26, 8)`(OpenXR 26관절)이다. 엔진은 `config` 의 접두사로 고른다 — 지금은
@@ -132,14 +132,14 @@ from whatslab.retarget import HandRetargeter, DexEngine
 
 - **`dex:<이름>`** — DexPilot(손끝·손가락 사이 벡터 + 핀치 투영). dex-retargeting 0.5.0 의 최적화기를 numpy 로
   옮긴 자체 구현(`dex.optimizer`, MIT 고지는 `dex/THIRD_PARTY_LICENSE`)이라 torch 를 쓰지 않는다. 손목→손끝 벡터
-  항을 가중합으로 더할 수 있다(아래 `retargeting` 키). URDF 만 있으면 되고 기구학은 `whatslab.kinematics`(numpy)라 pinocchio 가 필요 없다. SLSQP 는 scipy 의 것을 쓴다.
+  항을 가중합으로 더할 수 있다(아래 `retargeting` 키). URDF 만 있으면 되고 기구학은 `py_airglove_sdk.kinematics`(numpy)라 pinocchio 가 필요 없다. SLSQP 는 scipy 의 것을 쓴다.
 
 | 심볼 | 설명 |
 |---|---|
 | `HandRetargeter(config="dex:orca", side="right", urdf_root=None, **kwargs)` | 엔진을 감싸는 창구. 엔진(`DexEngine`)은 `solve(xr_joints)` 계산만 하고, 공통 정책은 여기 한 곳에 있다: 추적이 없거나 엔진이 이번 프레임을 못 풀면(`solve` 가 `None`) 직전 명령 유지(못 푼 이유는 엔진의 `last_failure` 를 옮긴 `last_failure`, 연속 실패의 첫 번에 경고 로그, 엔진 `reset()`). 예외는 잡지 않는다 — 설정 오류·배열 모양 오류는 그대로 올라온다, 추적이 끊기는 순간 엔진 상태 초기화(`reset()`), 첫 입력 전 명령은 0 을 관절범위로 자른 값. `engine_name` = `"dex:"`. `HandPose.xr_valid` 가 거짓인 관절은 엔진이 쓰지 않는다(쓰는 관절이 무효면 그 프레임은 직전 명령 유지). `last_failure: Optional[str]` 은 지금 프레임 기준(풀었거나 추적이 없으면 `None`). 나머지 `kwargs` 는 엔진으로 간다. |
 | `Engine` | 엔진 Protocol(구조적 타이핑, 상속 없음) — `joint_names`, `joint_limits`, `solve(xr_joints) -> Optional[np.ndarray]`, `last_failure: Optional[str]`, `reset()`. `solve` 가 `None` 이면 "이번 프레임을 풀 수 없다"는 뜻이고 사람이 읽을 이유가 `last_failure` 에 있다(풀면 `None` 으로 돌아간다). 프레임 단위 실패에 예외를 쓰지 않는다. `DexEngine` 이 만족한다. |
 | `engine_of(name)` | `"dex:"` 접두사. 아니면 `ValueError`. |
-| `DexEngine(config, side=None, urdf_root=None, max_evals=None, posture_prior=True, **overrides)` | OpenXR → 로봇 손 DexPilot + 자세 사전항(아래 `posture_prior`, config 에 있으면 기본으로 켠다. `posture_prior=False` 면 DexPilot 만). `config` = `configs/hands` 이름 / `dex:` 이름 / yaml 경로 / `DexHandConfig`. `side` 가 config 의 side 와 다르면 입력을 거울상(`mirror_xr_joints`)으로 바꿔 쓴다. `solve(xr_joints) -> q | None`(`joint_names` 순서, rad). 손바닥 프레임을 못 정하거나 키포인트가 유한하지 않거나 SLSQP 결과를 쓸 수 없으면 `None` 과 `last_failure`. `joint_names`, `joint_limits` `(n, 2)`, `robot_joint_names`(고정·mimic 관절 포함), `full_qpos(q)`(고정 관절 값 + URDF mimic 관절을 채운 전 관절), `human_keypoints(xr)`(MANO 21점, 로봇 루트 축. 손바닥 프레임을 못 정하면 `None`), `scaling_factor`, `optimizer`(`RetargetOptimizer`), `kinematics`(`whatslab.kinematics.Kinematics`, `link_offsets` 프레임 포함), `wrist_frame`·`tip_frames`(실제로 쓰는 손목·손끝 프레임 이름 — `link_offsets` 가 있으면 `<링크>_offset`), `robot_palm`(q=0 로봇 손바닥 프레임 3×3), `posture`(`PostureGuide` 또는 `None`), `posture_target(xr) -> (q̄, w) | None`(이번 프레임의 자세 목표·가중치), `set_posture_target(center, weight=None)`(프레임마다 바깥에서 q̄·w 를 준다 — 학습 모델용. `weight` 는 스칼라나 `(n,)`, 없으면 config 의 w. `center=None` 이면 해제하고 config 규칙으로 돌아간다), `reset()`. 손당 프레임 p50 약 0.7ms, p99 약 2.1ms(DG-5F-S, 사전항 켬, 동봉 max_evals 10, 한 코어 연속 실행). |
+| `DexEngine(config, side=None, urdf_root=None, max_evals=None, posture_prior=True, **overrides)` | OpenXR → 로봇 손 DexPilot + 자세 사전항(아래 `posture_prior`, config 에 있으면 기본으로 켠다. `posture_prior=False` 면 DexPilot 만). `config` = `configs/hands` 이름 / `dex:` 이름 / yaml 경로 / `DexHandConfig`. `side` 가 config 의 side 와 다르면 입력을 거울상(`mirror_xr_joints`)으로 바꿔 쓴다. `solve(xr_joints) -> q | None`(`joint_names` 순서, rad). 손바닥 프레임을 못 정하거나 키포인트가 유한하지 않거나 SLSQP 결과를 쓸 수 없으면 `None` 과 `last_failure`. `joint_names`, `joint_limits` `(n, 2)`, `robot_joint_names`(고정·mimic 관절 포함), `full_qpos(q)`(고정 관절 값 + URDF mimic 관절을 채운 전 관절), `human_keypoints(xr)`(MANO 21점, 로봇 루트 축. 손바닥 프레임을 못 정하면 `None`), `scaling_factor`, `optimizer`(`RetargetOptimizer`), `kinematics`(`py_airglove_sdk.kinematics.Kinematics`, `link_offsets` 프레임 포함), `wrist_frame`·`tip_frames`(실제로 쓰는 손목·손끝 프레임 이름 — `link_offsets` 가 있으면 `<링크>_offset`), `robot_palm`(q=0 로봇 손바닥 프레임 3×3), `posture`(`PostureGuide` 또는 `None`), `posture_target(xr) -> (q̄, w) | None`(이번 프레임의 자세 목표·가중치), `set_posture_target(center, weight=None)`(프레임마다 바깥에서 q̄·w 를 준다 — 학습 모델용. `weight` 는 스칼라나 `(n,)`, 없으면 config 의 w. `center=None` 이면 해제하고 config 규칙으로 돌아간다), `reset()`. 손당 프레임 p50 약 0.7ms, p99 약 2.1ms(DG-5F-S, 사전항 켬, 동봉 max_evals 10, 한 코어 연속 실행). |
 | `DexHandConfig.load(name, side=None)` / `from_dict(d)` | `configs/hands/*.yaml` 로더(아래 키). `retargeting` 에 아래 표에 없는 키가 있으면 `ValueError`. |
 | `hand_config_names()` | 동봉 `configs/hands` 이름 목록. |
 | `dex.optimizer` 모듈 | dex-retargeting 0.5.0 에서 필요한 부분만 옮긴 numpy 구현 — `RetargetOptimizer`(`scipy.optimize.minimize(method="SLSQP", jac=True)`, 관절 한계 ±1e-3 을 `bounds` 로. `objective(ref, center)` 는 `f(x) -> (loss, grad)`. `solve(ref, start) -> x | None` — 수렴(status 0)했거나 반복 상한에 걸렸어도(status 9) `x` 가 유한하면 쓸 수 있는 해로 돌려주고, 그 밖의 종료(직선 탐색 실패·특이 행렬 등)나 유한하지 않은 `x` 는 `None`. 마지막 결과는 `last_result`(`OptimizeResult`)), `huber_vector_loss(robot_vec, target_vec, weight, delta) -> (loss, d loss/d robot_vec)`. |
@@ -342,9 +342,9 @@ multiplier 1 로 따라가 엄지를 맞세우면 새끼 쪽 손바닥이 거꾸
 `weight` 0.015, `joint_weights` 엄지·새끼 `joint3` 0.02 로 조정했다(왼손은 거울상). 역행 2.6°, 드리프트 0.65°, 도약 4.5°,
 손끝 평균 13.2 mm·p95 34.1 mm. `abduction` 은 손끝·역행·드리프트 회귀 없이 벌림 변화폭을 줄여(중지 20.8 → 5.8°) 켰다.
 
-## whatslab.core — 계약(타입 + Protocol), 의존성 0
+## py_airglove_sdk.core — 계약(타입 + Protocol), 의존성 0
 
-공유 상수는 `whatslab.core.constants` 가 단일 출처다 — `SIDES`, `FINGER_COUNT`, OpenXR 26관절
+공유 상수는 `py_airglove_sdk.core.constants` 가 단일 출처다 — `SIDES`, `FINGER_COUNT`, OpenXR 26관절
 (`XR_JOINT_NAMES`·`XR_JOINT_COUNT`·`XR_JOINT_FIELDS`·`XR_WRIST`), 사람 손 21점(`OPENXR26_TO_HAND21`,
 `HAND21_WRIST`·`HAND21_*_MCP`), `OPENXR_TO_HAND21_AXES`. 한 모듈만 쓰는 상수는 그 모듈에 두고,
 두 곳 이상이 쓰면 여기로 옮긴다.
@@ -356,7 +356,7 @@ multiplier 1 로 따라가 엄지를 맞세우면 새끼 쪽 손바닥이 거꾸
 | `types.HandCommand` | 리타게팅 출력(로봇 손 관절각). |
 | `interfaces.Receiver` | 수신기 Protocol(구조적 타이핑) — `start`, `stop`, `get(side)`. `HandModel(hand_source=…)` 에 넣을 수 있는 것. |
 
-## whatslab.viz — viser 웹 3D 시각화 (`whatslab-sdk[viz]`)
+## py_airglove_sdk.viz — viser 웹 3D 시각화 (`py_airglove_sdk[viz]`)
 
 `get_server(port=8080)` 로 포트당 서버 공유(여러 viz 공존). `http://localhost:8080`.
 
@@ -365,7 +365,7 @@ multiplier 1 로 따라가 엄지를 맞세우면 새끼 쪽 손바닥이 거꾸
 | `URDFScene` | URDF 하나를 메쉬/스켈레톤 자동 판별 렌더 + 관절 구동. visual 메쉬가 전부 있고 trimesh 로 읽을 수 있으면 visual, 아니면 collision, 둘 다 안 되면 스켈레톤. DAE 는 pycollada 로 읽는다. 메쉬에 자체 색·텍스처가 없으면 URDF visual `<material>` 색(로봇 수준 이름 material 포함)을 칠하고, GLB/OBJ/DAE 의 자체 색은 그대로 둔다. 상대 메쉬 경로는 URDF 폴더 기준이다. `set_root`, `q_from_named`, `fk`. |
 | `HandViz(urdf, joint_names, port=8080, root_path="/hand", root_pose=None)` | 로봇 손 URDF 하나를 q 로 구동한다(리타게팅 결과 확인). 사람 손 시각화는 Spine 이 맡는다. |
 
-## whatslab.kinematics — numpy URDF 기구학 (pinocchio 없음)
+## py_airglove_sdk.kinematics — numpy URDF 기구학 (pinocchio 없음)
 
 | 심볼 | 설명 |
 |---|---|
@@ -376,7 +376,7 @@ multiplier 1 로 따라가 엄지를 맞세우면 새끼 쪽 손바닥이 거꾸
 | `link_placements(q)` / `joint_frames(q)` | 모든 링크 / 관절의 월드 4×4 배치. |
 | `jacobians(q, ids) -> (tf (k,4,4), J (k,6,n))` / `frames(q, ids) -> (pos (k,3), J (k,3,n))` | 프레임 야코비안, pinocchio `LOCAL_WORLD_ALIGNED` 규약(선속도 3행 + 각속도 3행). 열은 `joint_names` 순서이고 mimic 관절도 독립 열이다. |
 
-## whatslab.safety — 운동학 안전 유틸 (dep-light)
+## py_airglove_sdk.safety — 운동학 안전 유틸 (dep-light)
 
 로직만 제공. 강제(watchdog/e-stop 배선)는 소비자(ROS safety_gate 등)가, 최종 권위는 하드웨어가 갖는다.
 
@@ -387,7 +387,7 @@ multiplier 1 로 따라가 엄지를 맞세우면 새끼 쪽 손바닥이 거꾸
 | `tighten(base, ...)` | 한계를 보수적으로 조임. |
 | `SafetyFilter` | clamp + rate-limit + hold/estop 상태기. `step(desired, dt=None)`, `trip`, `reset`, `estopped`, `enabled`, `set_enabled`, `seed`. **상태(`_last`)를 들고 있으므로 손마다 하나씩 만든다.** |
 
-## whatslab.paths — 자산 경로 해석
+## py_airglove_sdk.paths — 자산 경로 해석
 
 - `models_root()` — URDF/메쉬 루트. `WHATSLAB_MODELS_ROOT` > `dexhand_description` 패키지 share(lazy import).
-- `configs_root()` — 손 리타게팅 설정(`configs/hands`) 루트. `WHATSLAB_CONFIGS_ROOT` > 동봉 `whatslab/configs`.
+- `configs_root()` — 손 리타게팅 설정(`configs/hands`) 루트. `WHATSLAB_CONFIGS_ROOT` > 동봉 `py_airglove_sdk/configs`.

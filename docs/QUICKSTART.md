@@ -21,8 +21,8 @@
 ## 1. 설치
 
 ```bash
-git clone https://github.com/whats-lab/whatslab-sdk.git
-cd whatslab-sdk
+git clone https://github.com/whats-lab/Py_AirGlove_SDK.git
+cd py_airglove_sdk
 python3 -m venv .venv
 PY=.venv/bin/python
 $PY -m pip install -e '.[all,dev]'
@@ -58,8 +58,8 @@ PC 브라우저로 `http://localhost:8080` 을 열면 로봇 손이 보인다. �
 글러브 없이 Quest 핸드트래킹으로도 같은 리타게팅이 된다.
 
 ```python
-from whatslab.receiver import WebXRHandReceiver
-from whatslab.hand import HandModel
+from py_airglove_sdk.receiver import WebXRHandReceiver
+from py_airglove_sdk.hand import HandModel
 
 m = HandModel("dex:orca", hand_source=WebXRHandReceiver())
 m.start()
@@ -79,7 +79,7 @@ HTTPS 인증서는 수신기가 시작할 때 `~/.cache/whatslab/webxr/` 에 알
 ## 4. 내 파이프라인에 붙이기
 
 ```python
-from whatslab.safety import SafetyFilter, load_limits_from_urdf
+from py_airglove_sdk.safety import SafetyFilter, load_limits_from_urdf
 
 m = HandModel("dex:orca")
 limits = load_limits_from_urdf(open(urdf_path).read())
@@ -110,9 +110,9 @@ while True:
 
 ### 글러브 프레임이 안 온다
 
-- Spine 이 **3.0.0** 인지 본다. 2.x 는 지원하지 않는다(whatslab 0.4.x 를 쓴다).
+- Spine 이 **3.0.0** 인지 본다. 2.x 는 지원하지 않는다(0.4.x, `whatslab` 이름으로 배포, 를 쓴다).
 - Spine 은 PC 당 클라이언트 하나에만 보낸다(UDP 4040). 다른 프로세스(Spine 설정창의 다른 앱,
-  whatslab-ros2 드라이버 등)가 이미 받고 있으면 두 번째 수신기는 포트를 못 잡고 `AirGloveError` 가 난다.
+  Ros2_AirGlove_SDK 드라이버 등)가 이미 받고 있으면 두 번째 수신기는 포트를 못 잡고 `AirGloveError` 가 난다.
 
 ### WebXR 페이지는 열리는데 데이터가 안 온다
 

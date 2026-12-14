@@ -5,7 +5,7 @@ from typing import Optional, Tuple
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from whatslab.core.constants import (
+from py_airglove_sdk.core.constants import (
     HAND21_INDEX_MCP,
     HAND21_LITTLE_MCP,
     HAND21_MIDDLE_MCP,

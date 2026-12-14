@@ -7,8 +7,8 @@ from typing import Optional
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from whatslab.core.constants import SIDES, XR_JOINT_COUNT, XR_JOINT_FIELDS
-from whatslab.core.types import HandPose, InputSample
+from py_airglove_sdk.core.constants import SIDES, XR_JOINT_COUNT, XR_JOINT_FIELDS
+from py_airglove_sdk.core.types import HandPose, InputSample
 
 from .tls import preferred_ip
 from .ws_server import WebXRServer

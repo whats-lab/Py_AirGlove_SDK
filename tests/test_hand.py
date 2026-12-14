@@ -4,8 +4,8 @@ import sys
 import numpy as np
 import pytest
 
-from whatslab.core.types import HandPose, InputSample
-from whatslab.retarget.retargeter import HandRetargeter, engine_of
+from py_airglove_sdk.core.types import HandPose, InputSample
+from py_airglove_sdk.retarget.retargeter import HandRetargeter, engine_of
 
 
 def test_engine_prefix():
@@ -19,20 +19,20 @@ def test_unknown_engine_rejected(name):
 
 
 def _retarget_modules():
-    return [m for m in sys.modules if m.startswith("whatslab.retarget")]
+    return [m for m in sys.modules if m.startswith("py_airglove_sdk.retarget")]
 
 
 @pytest.fixture
 def fresh_retarget():
     saved = {m: sys.modules.pop(m) for m in _retarget_modules()}
-    yield importlib.import_module("whatslab.retarget")
+    yield importlib.import_module("py_airglove_sdk.retarget")
     for m in _retarget_modules():
         del sys.modules[m]
     sys.modules.update(saved)
 
 
 def test_retarget_package_import_is_light(fresh_retarget):
-    assert "whatslab.retarget.dex" not in sys.modules
+    assert "py_airglove_sdk.retarget.dex" not in sys.modules
 
 
 def _hand():
@@ -47,8 +47,8 @@ def _hand():
 
 def test_dex_preprocess_import_is_light(fresh_retarget):
     assert callable(fresh_retarget.xr_to_mano) and callable(fresh_retarget.mirror_xr_joints)
-    assert "whatslab.retarget.dex.preprocess" in sys.modules
-    assert "whatslab.retarget.dex.engine" not in sys.modules
+    assert "py_airglove_sdk.retarget.dex.preprocess" in sys.modules
+    assert "py_airglove_sdk.retarget.dex.engine" not in sys.modules
 
 
 class _Source:
@@ -68,8 +68,8 @@ class _Source:
 
 
 def test_safety_does_not_hide_tracking_loss():
-    from whatslab.hand import HandModel
-    from whatslab.safety import JointLimit, SafetyFilter
+    from py_airglove_sdk.hand import HandModel
+    from py_airglove_sdk.safety import JointLimit, SafetyFilter
 
     src = _Source()
     m = HandModel("dex:orca", side="right", hand_source=src)
@@ -100,7 +100,7 @@ class _FlakyEngine:
 
 
 def test_engine_none_holds_last_command(caplog):
-    from whatslab.retarget import Engine
+    from py_airglove_sdk.retarget import Engine
 
     engine = _FlakyEngine()
     assert isinstance(engine, Engine)
