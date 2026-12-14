@@ -268,9 +268,9 @@ def wrist_now(tf, kin, frame):
 def solve_hand(job):
     from py_airglove_sdk.retarget.dex import DexEngine
 
-    hid, side, config, clips_path = job
+    hid, side, config, clips_path, hands_root = job
     clips = dict(np.load(clips_path, allow_pickle=True).item())
-    engine = DexEngine(config, side=side)
+    engine = DexEngine(config, side=side, urdf_root=hands_root)
     kin = engine.kinematics
     actuated = list(kin.actuated_joint_names)
     names = actuated + [n for n in kin.joint_names if n not in actuated]
@@ -351,7 +351,6 @@ def main():
     if args.check_only:
         return
 
-    os.environ["WHATSLAB_MODELS_ROOT"] = str(hands_root)
     from py_airglove_sdk.paths import configs_root
 
     out = args.out
@@ -371,7 +370,7 @@ def main():
         for side in SIDES:
             config = configs.get((hid, side)) or configs.get((hid, SIDES[1 - SIDES.index(side)]))
             if config:
-                jobs.append((hid, side, config, str(clips_path)))
+                jobs.append((hid, side, config, str(clips_path), str(hands_root)))
     with ProcessPoolExecutor(args.jobs) as pool:
         solved = list(pool.map(solve_hand, jobs))
     clips_path.unlink()

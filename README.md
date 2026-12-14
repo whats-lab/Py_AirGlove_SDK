@@ -128,8 +128,8 @@ Published under a source-available license. It is not on PyPI; install from sour
 `Private :: Do Not Upload` classifier makes PyPI reject an accidental upload.
 
 ```bash
-pip install '.[all]'      # receiver + hand + viz + webxr
-pip install '.[receiver]' # or any subset: receiver / hand / viz / webxr
+pip install '.[all]'      # receiver + viz + webxr
+pip install '.[receiver]' # or any subset: receiver / viz / webxr
 pip install -e '.[all]'   # editable, for development
 ```
 
@@ -137,7 +137,6 @@ pip install -e '.[all]'   # editable, for development
 |---|---|---|
 | `receiver` | `airgloveclient_sdk` (git tag v1.0.0) | AirGlove (Spine) input |
 | `webxr` | `websockets`, `cryptography` | Quest hand tracking (headset browser) |
-| `hand` | `dexhand-description` | the DexPilot engine (URDF assets) |
 | `viz` | `viser`, `trimesh`, `pycollada` | robot-hand visualization |
 
 The DexPilot engine carries its own numpy port of
@@ -145,11 +144,16 @@ the dex-retargeting optimizer and its own numpy URDF kinematics (`py_airglove_sd
 needs neither torch, dex-retargeting nor pinocchio — numpy, scipy (SLSQP) and pyyaml only, which also
 makes it pure Python (Python 3.10–3.13, and Pyodide). numpy is held below 2.3: retargeting segfaults intermittently on numpy 2.3 and later. `pin` is a `dev`
 dependency only: the tests check the kinematics against pinocchio when it is installed.
-URDFs and meshes come from
-[`dexhand-description`](https://github.com/whats-lab/RoboticsHandURDF_Assets) (pulled in by the
-`hand` extra); point `WHATSLAB_MODELS_ROOT` at another asset tree to override it. Kinematics needs only
-the URDFs; `viz` downloads the hand's original meshes once into the user cache
-(`dexhand-fetch <hand>` does the same ahead of time, e.g. before going offline).
+The URDFs of the built-in hands come from
+[`RoboticsHandURDF_Assets`](https://github.com/whats-lab/RoboticsHandURDF_Assets) and need no install:
+on first use the SDK downloads its release (v1.0.0, checked against a pinned SHA-256) into
+`~/.cache/py_airglove_sdk/dexhand_description-1.0.0/` and uses that folder from then on. Offline, copy
+that folder from another machine to the same place. Kinematics needs only the URDFs; `viz` downloads
+the hand's original meshes once into the user cache.
+
+A hand of your own needs no assets: write a config like the ones in `configs/hands`, set `urdf:` to
+its URDF (relative to the config file, or absolute) and pass the file's path:
+`HandRetargeter("~/hands/my_hand_right.yaml")`.
 
 ## Compatibility
 
@@ -239,12 +243,12 @@ Run the tests with `pip install -e '.[all,dev]' && pytest`, and the linter with 
 (PEP 8 through ruff: pycodestyle, pep8-naming, isort and pyflakes; line length 99).
 
 The hand preview site (`site/`, deployed by `.github/workflows/pages.yml`) builds locally from a
-`dexterous-hand-urdf` checkout into `_site/`:
+`RoboticsHandURDF_Assets` checkout into `_site/`:
 
 ```bash
 uv build --wheel --out-dir dist
 uv run --no-project --with dist/py_airglove_sdk-1.0.0-py3-none-any.whl python site/build.py \
-    --repo ../dexterous-hand-urdf --wheel dist/py_airglove_sdk-1.0.0-py3-none-any.whl
+    --repo ../RoboticsHandURDF_Assets --wheel dist/py_airglove_sdk-1.0.0-py3-none-any.whl
 python -m http.server -d _site
 ```
 

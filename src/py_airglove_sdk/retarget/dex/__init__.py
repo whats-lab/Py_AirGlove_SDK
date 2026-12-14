@@ -4,6 +4,7 @@ _LAZY = {
     "DexEngine": ".engine",
     "DexHandConfig": ".engine",
     "hand_config_names": ".engine",
+    "hand_urdf_path": ".engine",
     "resolve_hand_config": ".engine",
     "mano_palm_frame": ".preprocess",
     "mirror_xr_joints": ".preprocess",

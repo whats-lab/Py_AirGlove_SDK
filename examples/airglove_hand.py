@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import argparse
-import os
 import signal
 import threading
 import time
@@ -20,14 +19,13 @@ def main():
     ap.add_argument("--side", default="right", choices=["left", "right"])
     ap.add_argument(
         "--urdf-root",
-        default=os.environ.get("WHATSLAB_MODELS_ROOT"),
-        help="models 디렉토리 (미지정 시 WHATSLAB_MODELS_ROOT / 패키지 내장)",
+        help="URDF 루트 디렉토리 (미지정 시 내장 손 모델, 처음 한 번 자동으로 받음)",
     )
     ap.add_argument("--rate", type=float, default=30.0, help="처리/출력 주기 (Hz)")
     ap.add_argument("--viz", action="store_true", help="viser 로봇 손 URDF 메쉬")
     args = ap.parse_args()
 
-    src = args.urdf_root or "(패키지 내장 URDF)"
+    src = args.urdf_root or "(내장 손 모델)"
     print(f"[setup] config={args.config} side={args.side} models={src}", flush=True)
     m = HandModel(config=args.config, side=args.side, urdf_root=args.urdf_root)
     ctrl = m.retarget
