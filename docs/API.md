@@ -139,7 +139,7 @@ from py_airglove_sdk.retarget import HandRetargeter, DexEngine
 | `HandRetargeter(config="dex:orca", side="right", urdf_root=None, **kwargs)` | 엔진을 감싸는 창구. 엔진(`DexEngine`)은 `solve(xr_joints)` 계산만 하고, 공통 정책은 여기 한 곳에 있다: 추적이 없거나 엔진이 이번 프레임을 못 풀면(`solve` 가 `None`) 직전 명령 유지(못 푼 이유는 엔진의 `last_failure` 를 옮긴 `last_failure`, 연속 실패의 첫 번에 경고 로그, 엔진 `reset()`). 예외는 잡지 않는다 — 설정 오류·배열 모양 오류는 그대로 올라온다, 추적이 끊기는 순간 엔진 상태 초기화(`reset()`), 첫 입력 전 명령은 0 을 관절범위로 자른 값. `engine_name` = `"dex:"`. `HandPose.xr_valid` 가 거짓인 관절은 엔진이 쓰지 않는다(쓰는 관절이 무효면 그 프레임은 직전 명령 유지). `last_failure: Optional[str]` 은 지금 프레임 기준(풀었거나 추적이 없으면 `None`). 나머지 `kwargs` 는 엔진으로 간다. |
 | `Engine` | 엔진 Protocol(구조적 타이핑, 상속 없음) — `joint_names`, `joint_limits`, `solve(xr_joints) -> Optional[np.ndarray]`, `last_failure: Optional[str]`, `reset()`. `solve` 가 `None` 이면 "이번 프레임을 풀 수 없다"는 뜻이고 사람이 읽을 이유가 `last_failure` 에 있다(풀면 `None` 으로 돌아간다). 프레임 단위 실패에 예외를 쓰지 않는다. `DexEngine` 이 만족한다. |
 | `engine_of(name)` | `"dex:"` 접두사. 아니면 `ValueError`. |
-| `DexEngine(config, side=None, urdf_root=None, max_evals=None, posture_prior=True, **overrides)` | OpenXR → 로봇 손 DexPilot + 자세 사전항(아래 `posture_prior`, config 에 있으면 기본으로 켠다. `posture_prior=False` 면 DexPilot 만). `config` = `configs/hands` 이름 / `dex:` 이름 / yaml 경로 / `DexHandConfig`. `side` 가 config 의 side 와 다르면 입력을 거울상(`mirror_xr_joints`)으로 바꿔 쓴다. `solve(xr_joints) -> q | None`(`joint_names` 순서, rad). 손바닥 프레임을 못 정하거나 키포인트가 유한하지 않거나 SLSQP 결과를 쓸 수 없으면 `None` 과 `last_failure`. `joint_names`, `joint_limits` `(n, 2)`, `robot_joint_names`(고정·mimic 관절 포함), `full_qpos(q)`(고정 관절 값 + URDF mimic 관절을 채운 전 관절), `human_keypoints(xr)`(MANO 21점, 로봇 루트 축. 손바닥 프레임을 못 정하면 `None`), `scaling_factor`, `optimizer`(`RetargetOptimizer`), `kinematics`(`py_airglove_sdk.kinematics.Kinematics`, `link_offsets` 프레임 포함), `wrist_frame`·`tip_frames`(실제로 쓰는 손목·손끝 프레임 이름 — `link_offsets` 가 있으면 `<링크>_offset`), `robot_palm`(q=0 로봇 손바닥 프레임 3×3), `posture`(`PostureGuide` 또는 `None`), `posture_target(xr) -> (q̄, w) | None`(이번 프레임의 자세 목표·가중치), `set_posture_target(center, weight=None)`(프레임마다 바깥에서 q̄·w 를 준다 — 학습 모델용. `weight` 는 스칼라나 `(n,)`, 없으면 config 의 w. `center=None` 이면 해제하고 config 규칙으로 돌아간다), `reset()`. 손당 프레임 p50 약 0.7ms, p99 약 2.1ms(DG-5F-S, 사전항 켬, 동봉 max_evals 10, 한 코어 연속 실행). |
+| `DexEngine(config, side=None, urdf_root=None, max_evals=None, posture_prior=True, **overrides)` | OpenXR → 로봇 손 DexPilot + 자세 사전항(아래 `posture_prior`, config 에 있으면 기본으로 켠다. `posture_prior=False` 면 DexPilot 만). `config` = `configs/hands` 이름 / `dex:` 이름 / yaml 경로 / `DexHandConfig`. `side` 가 config 의 side 와 다르면 입력을 거울상(`mirror_xr_joints`)으로 바꿔 쓴다. `solve(xr_joints) -> q | None`(`joint_names` 순서, rad). 손바닥 프레임을 못 정하거나 키포인트가 유한하지 않거나 SLSQP 결과를 쓸 수 없으면 `None` 과 `last_failure`. `joint_names`, `joint_limits` `(n, 2)`, `robot_joint_names`(고정·mimic 관절 포함), `full_qpos(q)`(고정 관절 값 + URDF mimic 관절을 채운 전 관절), `human_keypoints(xr)`(MANO 21점, 로봇 루트 축. 손바닥 프레임을 못 정하면 `None`), `scaling_factor`, `optimizer`(`RetargetOptimizer`), `kinematics`(`py_airglove_sdk.kinematics.Kinematics`, `link_offsets` 프레임 포함), `wrist_frame`·`tip_frames`(실제로 쓰는 손목·손끝 프레임 이름 — `link_offsets` 가 있으면 `<링크>_offset`), `robot_palm`(q=0 로봇 손바닥 프레임 3×3), `posture`(`PostureGuide` 또는 `None`), `self_collision`(`SelfCollision` 또는 `None` — 아래 `self_collision`), `posture_target(xr) -> (q̄, w) | None`(이번 프레임의 자세 목표·가중치), `set_posture_target(center, weight=None)`(프레임마다 바깥에서 q̄·w 를 준다 — 학습 모델용. `weight` 는 스칼라나 `(n,)`, 없으면 config 의 w. `center=None` 이면 해제하고 config 규칙으로 돌아간다), `reset()`. 손당 프레임 p50 약 1.0ms, p99 약 2.5ms(DG-5F-S, 사전항·자기 충돌 켬, 동봉 max_evals 10, 사이트 동작 6개, 한 코어 연속 실행). |
 | `DexHandConfig.load(name, side=None)` / `from_dict(d)` | `configs/hands/*.yaml` 로더(아래 키). `retargeting` 에 아래 표에 없는 키가 있으면 `ValueError`. |
 | `hand_config_names()` | 동봉 `configs/hands` 이름 목록. |
 | `dex.optimizer` 모듈 | dex-retargeting 0.5.0 에서 필요한 부분만 옮긴 numpy 구현 — `RetargetOptimizer`(`scipy.optimize.minimize(method="SLSQP", jac=True)`, 관절 한계 ±1e-3 을 `bounds` 로. `objective(ref, center)` 는 `f(x) -> (loss, grad)`. `solve(ref, start) -> x | None` — 수렴(status 0)했거나 반복 상한에 걸렸어도(status 9) `x` 가 유한하면 쓸 수 있는 해로 돌려주고, 그 밖의 종료(직선 탐색 실패·특이 행렬 등)나 유한하지 않은 `x` 는 `None`. 마지막 결과는 `last_result`(`OptimizeResult`)), `huber_vector_loss(robot_vec, target_vec, weight, delta) -> (loss, d loss/d robot_vec)`. |
@@ -341,6 +341,42 @@ multiplier 1 로 따라가 엄지를 맞세우면 새끼 쪽 손바닥이 거꾸
 `aidin_hand2`: 생성 블록은 역행 19.6°(새끼 `joint3`), 엄지 `joint0` 한 프레임 도약 42.6° 라 `thumb_base.axis_weight` 0,
 `weight` 0.015, `joint_weights` 엄지·새끼 `joint3` 0.02 로 조정했다(왼손은 거울상). 역행 2.6°, 드리프트 0.65°, 도약 4.5°,
 손끝 평균 13.2 mm·p95 34.1 mm. `abduction` 은 손끝·역행·드리프트 회귀 없이 벌림 변화폭을 줄여(중지 20.8 → 5.8°) 켰다.
+
+### 자기 충돌 페널티 `self_collision`
+
+config 에 블록이 있으면(동봉 config 는 전부 있다) 목적함수에 손가락끼리 겹침 페널티를 더한다(값과 해석적 기울기 모두):
+
+    E(q) += weight · Σ_pairs max(0, 2·radius − d_ij(q))²
+
+```yaml
+self_collision: {radius: 0.0102, weight: 1000}
+```
+
+| 키 | 뜻 |
+|---|---|
+| `radius` | 캡슐 반지름(m, > 0). 손가락 폭의 절반 정도 — 아래 생성기가 메쉬로 정한다 |
+| `weight` | 페널티 가중치(> 0) |
+
+- 캡슐은 URDF 관절 사슬에서 자동으로 만든다. 손끝마다 손목까지의 구동 사슬(여러 손가락이 나누는 관절과 손목의
+  조상 관절은 뺀다)의 관절 원점 + 손끝을 차례로 잇는 선분이 손가락 캡슐이고(1mm 보다 짧은 선분은 합친다),
+  손목 → 엄지가 아닌 각 손가락 첫 관절 선분이 손바닥 캡슐이다. `finger_tip_link_names` 의 첫 손끝이 엄지다.
+- 검사하는 쌍: 서로 다른 손가락의 선분끼리, 엄지와 손바닥. 핀치를 막지 않도록 엄지와 다른 손가락의 끝쪽 선분끼리는
+  뺀다 — 끝쪽 선분 = q=0 에서 끝점이 손끝에서 `2·radius` 안인 선분(마지막 선분은 항상, 손끝 마디가 짧으면 그 앞 선분도). 고정 관절 값만 넣은 q=0 자세에서 이미 `2·radius` 안에 있는 쌍(인접 손가락 뿌리 등)도 뺀다.
+- soft 페널티라 관통을 완전히 막지는 않는다. 저역 통과(`low_pass_alpha`)는 풀이 뒤 관절 공간 보간이라 출력에서
+  조금 다시 겹칠 수 있다. 정확한 메쉬 충돌이 아니라 관절 사슬 근사다.
+- **생성기** `tools/make_self_collision.py <config…> [--write]` / `--all --write`(블록이 없는 동봉 config 전부,
+  `[viz]` extra 필요 — 손 모델 메쉬를 받는다): 위 손가락 선분마다 그 선분을 움직이는 몸체(같은 관절에 붙은 링크)의
+  URDF collision 형상(없거나 못 읽으면 visual)을 q=0 에서 표면 점 500개씩 뽑고, 선분 가운데 15~85% 구간의 점을
+  선분에 수직인 평면에 투영해 주성분 두 축의 5~95% 폭 중 작은 쪽의 절반을 그 선분의 반쪽 폭으로 본다. 손의
+  `radius` 는 손가락 선분 반쪽 폭의 중앙값(0.1mm 반올림), `weight` 는 1000. 블록 없이 실행하면 선분별 값을 보여 준다.
+  런타임은 메쉬를 읽지 않는다(기본 설치에 메쉬가 없고 사이트는 브라우저에서 돈다) — 반지름은 config 에 둔다.
+  동봉 85개에서 0.0063(dexhand_trs)~0.0136m(leap).
+- 동봉 config 85개 모두 생성기 값으로 켠다. 오른손 44개 × 사이트 오른손 동작 6개(켬/끔 비교):
+  - 캡슐 최대 겹침 중앙값 4.8 → 0.2mm, 최대 27.2(leap) → 1.8mm(brainco_revo3). 손마다 가장 큰 겹침은 대개 주먹의
+    엄지 끝 ↔ 다른 손가락 중간 마디.
+  - 핀치 동작 엄지-손가락 거리 p5 는 손 전부에서 0.85mm 안으로 같다(가장 큰 증가 allegro_v6 새끼 6.0 → 6.8mm).
+  - 손끝 위치 평균 차이 최대 1.9mm(leap_hand_v2_adv).
+  - 손당 프레임 p50 중앙값 0.81 → 1.21ms(최대 1.85ms), p99 최대 3.43ms.
 
 ## py_airglove_sdk.core — 계약(타입 + Protocol), 의존성 0
 

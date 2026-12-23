@@ -22,3 +22,4 @@ posture_prior:
     flex_joint: right_thumb_distal_joint
     step_deg: 2.0
     axis_weight: 0.5
+self_collision: {radius: 0.007, weight: 1000}

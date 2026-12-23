@@ -14,6 +14,7 @@ from py_airglove_sdk.kinematics import Kinematics, coupling_overrides, parse_cou
 from py_airglove_sdk.paths import configs_root, models_root
 
 from ..retargeter import DEX_PREFIX
+from .collision import COLLISION_KEY, CollisionSpec, SelfCollision, parse_collision
 from .optimizer import RetargetOptimizer, dexpilot_pairs
 from .posture import POSTURE_KEY, PostureGuide, PostureSpec, parse_posture
 from .preprocess import mano_palm_frame, mirror_xr_joints, palm_frame, xr_to_mano
@@ -85,6 +86,7 @@ class DexHandConfig:
     mano_to_root_rpy: Optional[Tuple[float, float, float]] = None
     max_evals: Optional[int] = None
     posture: Optional[PostureSpec] = None
+    self_collision: Optional[CollisionSpec] = None
     path: Optional[str] = None
 
     @staticmethod
@@ -124,6 +126,7 @@ class DexHandConfig:
             mano_to_root_rpy=None if frame is None else tuple(float(v) for v in frame["rpy"]),
             max_evals=None if d.get("max_evals") is None else int(d["max_evals"]),
             posture=parse_posture(d.get(POSTURE_KEY)),
+            self_collision=parse_collision(d.get(COLLISION_KEY)),
             path=path,
         )
 
@@ -213,6 +216,10 @@ class DexEngine:
         self._human_idx = _MANO_TIP_STEP * np.array([o, t], dtype=int)
 
         project_dist = float(rt.get("project_dist", 0.03))
+        self.self_collision = None
+        if cfg.self_collision is not None:
+            self.self_collision = SelfCollision(cfg.self_collision, kin,
+                                                kin.forward_qpos(q0.copy()), wrist, tips)
         self.optimizer = RetargetOptimizer(
             kin,
             target_joints,
@@ -223,6 +230,7 @@ class DexEngine:
             normal_delta=float(rt.get("normal_delta", 4e-3)),
             project_dist=project_dist,
             project_full_dist=float(rt.get("project_full_dist", project_dist / 2)),
+            collision=self.self_collision,
         )
         self.kinematics = kin
         self.wrist_frame = wrist

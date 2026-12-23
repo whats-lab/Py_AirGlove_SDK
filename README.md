@@ -37,7 +37,8 @@ of it** — the SDK gives hand joints relative to the wrist; get the wrist pose 
   AirGlove (through Spine) or from Quest hand tracking (headset browser, WebXR)
 - DexPilot vector retargeting (numpy port of
   [dex-retargeting](https://github.com/dexsuite/dex-retargeting), no torch) plus a per-frame
-  posture prior from the human joint angles (`posture_prior`, on by default), 1–2 ms per hand
+  posture prior from the human joint angles (`posture_prior`, on by default) and a finger
+  self-collision penalty (`self_collision`, on in every shipped config), 1–2 ms per hand
   per frame, any robot hand with a URDF
 - Output is `{side: {joint_name: rad}}`, ready to publish; an optional `SafetyFilter` clamps
   position and rate

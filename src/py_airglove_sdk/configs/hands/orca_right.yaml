@@ -50,3 +50,4 @@ posture_prior:
     open_below_deg: 10.0
     free_above_deg: 30.0
     weight: 1.0
+self_collision: {radius: 0.0076, weight: 1000}

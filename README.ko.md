@@ -35,7 +35,7 @@ SDK 는 손목 기준 손 관절을 주고, 손목 자세는 사용하는 쪽이
 - 모든 입력이 같은 손 형식: OpenXR 26관절(`HandPose.xr_joints`). AirGlove(Spine 경유)와 Quest
   핸드트래킹(헤드셋 브라우저 WebXR) 모두 이 형식으로 들어옵니다.
 - DexPilot 벡터 리타게팅([dex-retargeting](https://github.com/dexsuite/dex-retargeting) 의 numpy 이식,
-  torch 없음) + 사람 손 관절각으로 매 프레임 정하는 자세 사전항(`posture_prior`, 기본 켬) — 손당 프레임 1~2ms, URDF 가 있는 로봇 손이면 어느 것이든
+  torch 없음) + 사람 손 관절각으로 매 프레임 정하는 자세 사전항(`posture_prior`, 기본 켬) + 손가락 자기 충돌 페널티(`self_collision`, 동봉 config 모두 켬) — 손당 프레임 1~2ms, URDF 가 있는 로봇 손이면 어느 것이든
 - 출력은 `{side: {관절 이름: rad}}` 로 바로 발행할 수 있고, 선택으로 `SafetyFilter` 가 위치·속도를 제한합니다.
 - 순수 Python, ROS 의존 없음. 의존 방향이 한쪽으로 정해져 있습니다
   (`receiver → core`, `retarget → core`, `hand → core·receiver·retarget`).

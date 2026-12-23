@@ -30,3 +30,4 @@ posture_prior:
     axis_weight: 0.5
   abduction: {full_deg: 60.0, decay: 1.0, gain: 10.0}
   joint_weights: {left_hand_pinky_joint2: 0.15}
+self_collision: {radius: 0.0084, weight: 1000}

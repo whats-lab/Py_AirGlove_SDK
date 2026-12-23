@@ -41,3 +41,4 @@ posture_prior:
     flex_joint: joint_1_3
     step_deg: 2.0
     axis_weight: 0.5
+self_collision: {radius: 0.0086, weight: 1000}

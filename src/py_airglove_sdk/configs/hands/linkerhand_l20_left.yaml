@@ -40,3 +40,4 @@ posture_prior:
     axis_weight: 0.5
   abduction: {full_deg: 60.0, decay: 1.0, gain: 10.0}
   joint_weights: {pinky_pip: 0.3, ring_mcp_pitch: 0.3}
+self_collision: {radius: 0.0076, weight: 1000}

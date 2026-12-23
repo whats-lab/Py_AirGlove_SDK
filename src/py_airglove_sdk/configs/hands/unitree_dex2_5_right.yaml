@@ -33,3 +33,4 @@ posture_prior:
     step_deg: 0.5
     axis_weight: 0.5
   joint_weights: {right_11_joint: 0.003, right_12_joint: 0.003}
+self_collision: {radius: 0.0067, weight: 1000}

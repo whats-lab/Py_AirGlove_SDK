@@ -37,3 +37,4 @@ posture_prior:
     step_deg: 2.0
     axis_weight: 0.5
   joint_weights: {thumb_pitch: 0.1, pinky_knuckle: 0.1}
+self_collision: {radius: 0.0066, weight: 1000}

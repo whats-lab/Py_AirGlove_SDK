@@ -39,3 +39,4 @@ posture_prior:
     axis_weight: 0.5
   abduction: {full_deg: 60.0, decay: 1.0, gain: 10.0}
   joint_weights: {left_thumb_PIP_joint: 0.1, left_little_DIP_joint: 0.03}
+self_collision: {radius: 0.01, weight: 1000}
