@@ -381,7 +381,7 @@ def _upstream_step_projection(state, project_dist=0.03, escape_dist=0.05):
 def test_dexpilot_close_to_dex_retargeting_0_5_0(name, robotplatform):
     _require_urdf(name)
     data = np.load(UPSTREAM_FIXTURE)
-    cfg = DexHandConfig.load(name)
+    cfg = dataclasses.replace(DexHandConfig.load(name), self_collision=None)
     if robotplatform:
         rt = {k: v for k, v in cfg.retargeting.items() if k != "project_dist"}
         cfg = dataclasses.replace(cfg, joint_limits={}, retargeting=rt)

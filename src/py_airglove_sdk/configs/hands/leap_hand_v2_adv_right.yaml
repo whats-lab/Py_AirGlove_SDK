@@ -38,3 +38,4 @@ posture_prior:
     step_deg: 2.0
     axis_weight: 0.5
   joint_weights: {pinky_mcpf: 0.1, thumb_ip: 0.1, ring_mcpf: 0.3, index_mcpf: 0.1, middle_mcpf: 0.1, middle_pip: 0.1, middle_dip: 0.1, ring_pip: 0.1, index_pip: 0.03}
+self_collision: {radius: 0.0102, weight: 1000}

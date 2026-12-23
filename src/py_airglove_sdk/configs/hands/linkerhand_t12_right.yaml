@@ -37,3 +37,4 @@ posture_prior:
     step_deg: 2.0
     axis_weight: 1.0
   joint_weights: {thumb_cmc_pitch: 0.1}
+self_collision: {radius: 0.0069, weight: 1000}

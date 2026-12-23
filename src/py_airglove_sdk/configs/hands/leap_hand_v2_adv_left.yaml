@@ -35,3 +35,4 @@ posture_prior:
     axis_weight: 0.5
   abduction: {full_deg: 60.0, decay: 1.0, gain: 10.0}
   joint_weights: {ring_mcpf: 0.3, index_mcpf: 0.3, pinky_mcpf: 0.1}
+self_collision: {radius: 0.0102, weight: 1000}

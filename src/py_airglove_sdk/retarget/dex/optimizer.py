@@ -7,6 +7,8 @@ from scipy.optimize import OptimizeResult, minimize
 
 from py_airglove_sdk.kinematics import Kinematics
 
+from .collision import SelfCollision
+
 DEXPILOT_HUBER_DELTA = 0.03
 DEXPILOT_ETA1 = 1e-4
 DEXPILOT_ETA2 = 3e-2
@@ -101,6 +103,7 @@ class RetargetOptimizer:
         normal_delta: float,
         project_dist: float,
         project_full_dist: float,
+        collision: Optional[SelfCollision] = None,
     ):
         mimic = set(kin.mimic_names) & set(target_joint_names)
         if mimic:
@@ -132,10 +135,13 @@ class RetargetOptimizer:
         origins = [chain_links[i] for i in o]
         tasks = [chain_links[i] for i in t]
         self.huber_delta = np.full(len(origins), DEXPILOT_HUBER_DELTA)
-        links = list(dict.fromkeys(origins + tasks))
+        self.collision = collision
+        extra = collision.links if collision is not None else []
+        links = list(dict.fromkeys(origins + tasks + extra))
         self.frame_ids = kin.frame_ids(links)
         self.origin_idx = np.array([links.index(n) for n in origins], dtype=int)
         self.task_idx = np.array([links.index(n) for n in tasks], dtype=int)
+        self.collision_idx = np.array([links.index(n) for n in extra], dtype=int)
 
         self.bounds: Optional[np.ndarray] = None
         self.max_iter = MAX_ITER
@@ -171,6 +177,10 @@ class RetargetOptimizer:
             d_pos = np.zeros_like(pos)
             np.add.at(d_pos, self.task_idx, d_vec)
             np.add.at(d_pos, self.origin_idx, -d_vec)
+            if self.collision is not None:
+                c_loss, c_pos = self.collision.penalty(pos[self.collision_idx])
+                loss += c_loss
+                np.add.at(d_pos, self.collision_idx, c_pos)
             grad = (np.einsum("lk,lkj->j", d_pos, jac) @ self.chain
                     + 2 * self.normal_delta * (x - center))
             if prior is None:

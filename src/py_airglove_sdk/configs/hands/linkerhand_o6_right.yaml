@@ -28,3 +28,4 @@ posture_prior:
     flex_joint: rh_thumb_ip
     step_deg: 2.0
     axis_weight: 0.5
+self_collision: {radius: 0.0064, weight: 1000}
