@@ -1,10 +1,8 @@
 import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.mjs";
 
 const SETUP = `
-import os
 import time
 import numpy as np
-os.environ["WHATSLAB_MODELS_ROOT"] = "/models"
 from py_airglove_sdk.retarget.dex import DexEngine
 
 engine = None
@@ -13,7 +11,7 @@ index = None
 
 def configure(config, side):
     global engine, index
-    engine = DexEngine(config, side=side)
+    engine = DexEngine(config, side=side, urdf_root="/models")
     kin = engine.kinematics
     actuated = list(kin.actuated_joint_names)
     names = actuated + [n for n in kin.joint_names if n not in actuated]
