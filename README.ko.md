@@ -13,8 +13,8 @@
 **Py_AirGlove_SDK** 은 주식회사 왓츠랩(WHATs LAB Corp)의 손 SDK 입니다. 사람 손(데이터 글러브 AirGlove, 또는
 Quest 핸드트래킹)을 로봇 손 관절각으로 바꾸는 순수 Python 라이브러리입니다.
 
-ROS 에 의존하지 않아 MuJoCo, Isaac Sim, ROS 2 어디서든 프로세스 안에서 씁니다. 범위는 손입니다 — 입력 수신,
-손 리타게팅, 관절 안전 필터, 시각화. **팔 IK, 손목 추적, 팔 제어는 들어 있지 않습니다.**
+ROS 에 의존하지 않고 프로세스 안에서 돕니다(MuJoCo, Isaac Sim, ROS 2). 범위는 손의 입력 수신, 리타게팅,
+관절 안전 필터, 시각화입니다. **팔 IK, 손목 추적, 팔 제어는 들어 있지 않습니다.**
 SDK 는 손목 기준 손 관절을 주고, 손목 자세는 사용하는 쪽이 별도 트래커(Vive, Quest 컨트롤러, 모션캡처 등)에서
 받아 팔 제어기에 넘깁니다.
 
@@ -34,19 +34,20 @@ SDK 는 손목 기준 손 관절을 주고, 손목 자세는 사용하는 쪽이
 
 - 모든 입력이 같은 손 형식: OpenXR 26관절(`HandPose.xr_joints`). AirGlove(Spine 경유)와 Quest
   핸드트래킹(헤드셋 브라우저 WebXR) 모두 이 형식으로 들어옵니다.
-- DexPilot 벡터 리타게팅([dex-retargeting](https://github.com/dexsuite/dex-retargeting) 의 numpy 이식,
-  torch 없음) + 사람 손 관절각으로 매 프레임 정하는 자세 사전항(`posture_prior`, 기본 켬) + 손가락 자기 충돌 페널티(`self_collision`, 동봉 config 모두 켬) — 손당 프레임 1~2ms, URDF 가 있는 로봇 손이면 어느 것이든
+- URDF 가 있는 로봇 손이면 되는 DexPilot 벡터 리타게팅, 손당 프레임 1~2ms
+  ([dex-retargeting](https://github.com/dexsuite/dex-retargeting) 의 numpy 이식, torch 없음)
+- DexPilot 에 더한 항 두 가지: 사람 손 관절각으로 매 프레임 정하는 자세 사전항(`posture_prior`, 기본 켬)과
+  손가락 자기 충돌 페널티(`self_collision`, 동봉 config 모두 켬)
 - 출력은 `{side: {관절 이름: rad}}` 로 바로 발행할 수 있고, 선택으로 `SafetyFilter` 가 위치·속도를 제한합니다.
-- 순수 Python, ROS 의존 없음. 의존 방향이 한쪽으로 정해져 있습니다
-  (`receiver → core`, `retarget → core`, `hand → core·receiver·retarget`).
+- 모듈 의존 방향은 한쪽입니다: `receiver → core`, `retarget → core`, `hand → core·receiver·retarget`.
 
 ### 지원하는 손
 
 **DexPilot** — `dex:<이름>`. `<이름>` 은 `configs/hands/` 의 파일입니다(`dex:orca` 는 `orca_{side}`, 파일
 경로도 됩니다). 한쪽 손 설정으로 반대쪽 손도 입력을 거울상으로 바꿔 씁니다.
 
-`dexhand-description` 의 손 전부(사람 손 모양 4·5손가락 손)에 설정이 있습니다. 묶음은 그 저장소와 같습니다.
-모든 손의 DexPilot 리타게팅은 **[whats-lab.github.io/Py_AirGlove_SDK](https://whats-lab.github.io/Py_AirGlove_SDK/)** 에서
+[`RoboticsHandURDF_Assets`](https://github.com/whats-lab/RoboticsHandURDF_Assets) 의 손 전부(사람 손 모양 4·5손가락 손)에 설정이 있습니다.
+모든 손의 DexPilot 리타게팅은 [whats-lab.github.io/Py_AirGlove_SDK](https://whats-lab.github.io/Py_AirGlove_SDK/) 에서
 브라우저로 볼 수 있습니다. 합성 동작(주먹, 핀치, V 포즈)을 미리 리타게팅해 사람 손 옆에 보여 줍니다. 메시는 브라우저가
 손마다 고정 커밋의 업스트림 저장소에서 직접 받습니다.
 
@@ -118,8 +119,7 @@ SDK 는 손목 기준 손 관절을 주고, 손목 자세는 사용하는 쪽이
 
 ## 설치
 
-source-available 라이선스로 공개합니다. PyPI 에는 없고 소스에서 설치합니다. `Private :: Do Not Upload`
-분류자가 있어 실수로 PyPI 에 올려도 거부됩니다.
+PyPI 에는 없고 소스에서 설치합니다. `Private :: Do Not Upload` 분류자가 있어 실수로 PyPI 에 올려도 거부됩니다.
 
 ```bash
 pip install '.[all]'      # receiver + viz + webxr
@@ -133,11 +133,12 @@ pip install -e '.[all]'   # 개발용 editable
 | `webxr` | `websockets`, `cryptography` | Quest 핸드트래킹(헤드셋 브라우저) 입력 |
 | `viz` | `viser`, `trimesh`, `pycollada` | 로봇 손 시각화 |
 
-DexPilot 엔진은 dex-retargeting 최적화기를 numpy 로 옮긴
-자체 구현이고 URDF 기구학도 numpy 자체 구현(`py_airglove_sdk.kinematics`)이라 torch·dex-retargeting·pinocchio 가 필요 없습니다.
-numpy·scipy·pyyaml 만 쓰는 순수 파이썬이라 Python 3.10–3.13 과 Pyodide 에서 돕니다 (numpy 2.3 이상에서 리타게팅 중 간헐적 segfault 가 있어 numpy 2.3 미만으로 제한). `pin` 은 `dev` 의존성으로만 남아
-설치돼 있으면 테스트가 기구학을 pinocchio 와 대조합니다.
-SLSQP 는 기본 의존성인 scipy 의 것을 씁니다. numpy 상한은 두지 않습니다. 내장 손의 URDF 는
+DexPilot 엔진은 dex-retargeting 최적화기와 URDF 기구학(`py_airglove_sdk.kinematics`)을 numpy 로 직접 구현해
+torch·dex-retargeting·pinocchio 가 필요 없습니다. 기본 의존성은 numpy, scipy(SLSQP), pyyaml 이고 Python 3.10–3.13 과
+Pyodide 에서 돕니다. numpy 2.3 이상에서는 리타게팅 중 간헐적으로 segfault 가 나서 2.3 미만으로 제한합니다. `pin` 은
+`dev` 의존성이며, 설치돼 있으면 테스트가 기구학을 pinocchio 와 대조합니다.
+
+내장 손의 URDF 는
 [`RoboticsHandURDF_Assets`](https://github.com/whats-lab/RoboticsHandURDF_Assets) 에서 오며 따로 설치하지
 않습니다. 처음 쓸 때 SDK 가 그 릴리스(v1.0.0, 고정된 SHA-256 으로 검증)를
 `~/.cache/py_airglove_sdk/dexhand_description-1.0.0/` 에 받고, 이후에는 그 폴더를 씁니다. 오프라인이면 다른
@@ -157,9 +158,9 @@ PC 의 그 폴더를 같은 위치에 복사합니다. 기구학은 URDF 만 쓰
 
 `AirGloveReceiver` 는 [AirGloveClient_SDK](https://github.com/whats-lab/AirGloveClient_SDK)(`airgloveclient_sdk`
 1.0.0)를 감쌉니다. 1.0.0 부터 Spine 2.x 는 지원하지 않으며, Spine 2.x 에는 0.4.x(`whatslab` 이름으로 배포)를 쓰세요.
-Spine 은 PC 당 클라이언트 하나(UDP 4040)에만 보내므로 Spine PC 에서 글러브를 받을 수 있는 프로세스는
-하나뿐입니다. 손마다 `HandPose.xr_joints`(OpenXR 26관절, 손목 기준 `(26, 8)` 배열)를 줍니다.
-손목 자세는 주지 않습니다 — Spine 이 보내는 손목 값은 손목 자세가 아니라 캘리브레이션되지 않은 IMU 쿼터니언입니다. 필드 세부는 [API.md](docs/API.md) 「OpenXR 글러브」에 있습니다.
+Spine 은 기본으로 모든 페어를 UDP 4040 으로 보내고, 그 포트는 Spine PC 에서 한 프로세스만 받을 수 있습니다.
+손마다 `HandPose.xr_joints`(OpenXR 26관절, 손목 기준 `(26, 8)` 배열)를 줍니다. 손목 자세는 주지 않습니다.
+Spine 이 보내는 손목 값은 좌표계를 맞춘 손등의 회전이며 손목 자세가 아닙니다. 필드 세부는 [API.md](docs/API.md) 「OpenXR 글러브」에 있습니다.
 
 글러브 원시 데이터만 필요하거나, 다른 언어(C/C++, C#, Unity, Unreal)를 쓰거나, 리타게팅을 직접 하려면
 [AirGloveClient_SDK](https://github.com/whats-lab/AirGloveClient_SDK) 를 바로 쓰세요. ROS 2 는
@@ -249,10 +250,10 @@ python -m http.server -d _site
 
 ## 감사의 말
 
-Py_AirGlove_SDK 은 훌륭한 오픈소스 위에 만들었습니다:
+Py_AirGlove_SDK 는 다음 오픈소스를 바탕으로 합니다:
 [Pinocchio](https://github.com/stack-of-tasks/pinocchio)(테스트의 기준 기구학),
 [dex-retargeting](https://github.com/dexsuite/dex-retargeting)(DexPilot 손 리타게팅, MIT — DexPilot 엔진의
-최적화기는 이것을 numpy 로 옮긴 것이다. [THIRD_PARTY_LICENSE](src/py_airglove_sdk/retarget/dex/THIRD_PARTY_LICENSE) 참고),
+최적화기는 이것을 numpy 로 옮긴 것입니다. [THIRD_PARTY_LICENSE](src/py_airglove_sdk/retarget/dex/THIRD_PARTY_LICENSE) 참고),
 [viser](https://github.com/nerfstudio-project/viser)(웹 3D 시각화).
 
 ## 라이선스
