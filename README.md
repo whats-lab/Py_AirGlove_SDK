@@ -13,11 +13,11 @@
 **Py_AirGlove_SDK** is the hand SDK of WHATs LAB Corp. It is a pure-Python library that turns a
 human hand (the AirGlove data glove, or Quest hand tracking) into robot-hand joint angles.
 
-Py_AirGlove_SDK does not depend on ROS and runs in-process anywhere (MuJoCo, Isaac Sim, ROS 2).
+It does not depend on ROS and runs in-process (MuJoCo, Isaac Sim, ROS 2).
 Its scope is the hand: input receivers, hand retargeting, a joint safety filter and
-visualization. **Arm IK, wrist tracking and arm control are not part
-of it** — the SDK gives hand joints relative to the wrist; get the wrist pose from your own tracker
-(Vive, Quest controller, motion capture) and pass it to your arm controller.
+visualization. **Arm IK, wrist tracking and arm control are not included.** The SDK gives hand
+joints relative to the wrist. Get the wrist pose from your own tracker (Vive, Quest controller,
+motion capture) and pass it to your arm controller.
 
 ## Table of contents
 
@@ -35,15 +35,15 @@ of it** — the SDK gives hand joints relative to the wrist; get the wrist pose 
 
 - One hand input for every source: the OpenXR 26-joint hand (`HandPose.xr_joints`), from the
   AirGlove (through Spine) or from Quest hand tracking (headset browser, WebXR)
-- DexPilot vector retargeting (numpy port of
-  [dex-retargeting](https://github.com/dexsuite/dex-retargeting), no torch) plus a per-frame
-  posture prior from the human joint angles (`posture_prior`, on by default) and a finger
-  self-collision penalty (`self_collision`, on in every shipped config), 1–2 ms per hand
-  per frame, any robot hand with a URDF
+- DexPilot vector retargeting for any robot hand with a URDF, 1–2 ms per hand per frame (numpy
+  port of [dex-retargeting](https://github.com/dexsuite/dex-retargeting), no torch)
+- Two additions to DexPilot: a per-frame posture prior from the human joint angles
+  (`posture_prior`, on by default) and a finger self-collision penalty (`self_collision`, on in
+  every shipped config)
 - Output is `{side: {joint_name: rad}}`, ready to publish; an optional `SafetyFilter` clamps
   position and rate
-- Pure Python, no ROS dependency; strict dependency direction
-  (`receiver → core`, `retarget → core`, `hand → core·receiver·retarget`)
+- One-way module dependencies: `receiver → core`, `retarget → core`,
+  `hand → core·receiver·retarget`
 
 ### Supported hands
 
@@ -51,11 +51,11 @@ of it** — the SDK gives hand joints relative to the wrist; get the wrist pose 
 to `orca_{side}`; a file path also works). A config for one side serves the other side by
 mirroring the input.
 
-Configs for every hand in `dexhand-description` (human-shaped hands with 4 or 5 fingers), grouped as in
-that repository. Every hand is previewed with DexPilot retargeting in the browser at
-**[whats-lab.github.io/Py_AirGlove_SDK](https://whats-lab.github.io/Py_AirGlove_SDK/)**: synthetic motions (fist, pinches, V pose)
-retargeted offline next to a human hand. Meshes are downloaded by the browser from each hand's upstream
-repository at the pinned commit.
+There is a config for every hand in [`RoboticsHandURDF_Assets`](https://github.com/whats-lab/RoboticsHandURDF_Assets)
+(human-shaped hands with 4 or 5 fingers). Each one can be previewed in the browser at
+[whats-lab.github.io/Py_AirGlove_SDK](https://whats-lab.github.io/Py_AirGlove_SDK/), which shows synthetic motions
+(fist, pinches, V pose) retargeted offline next to a human hand. The browser downloads the meshes from
+each hand's upstream repository at the pinned commit.
 
 **Korean hands**
 
@@ -125,8 +125,8 @@ The config keys are described in [API.md](docs/API.md).
 
 ## Installation
 
-Published under a source-available license. It is not on PyPI; install from source. The
-`Private :: Do Not Upload` classifier makes PyPI reject an accidental upload.
+It is not on PyPI; install from source. The `Private :: Do Not Upload` classifier makes PyPI
+reject an accidental upload.
 
 ```bash
 pip install '.[all]'      # receiver + viz + webxr
@@ -140,11 +140,12 @@ pip install -e '.[all]'   # editable, for development
 | `webxr` | `websockets`, `cryptography` | Quest hand tracking (headset browser) |
 | `viz` | `viser`, `trimesh`, `pycollada` | robot-hand visualization |
 
-The DexPilot engine carries its own numpy port of
-the dex-retargeting optimizer and its own numpy URDF kinematics (`py_airglove_sdk.kinematics`), so it
-needs neither torch, dex-retargeting nor pinocchio — numpy, scipy (SLSQP) and pyyaml only, which also
-makes it pure Python (Python 3.10–3.13, and Pyodide). numpy is held below 2.3: retargeting segfaults intermittently on numpy 2.3 and later. `pin` is a `dev`
-dependency only: the tests check the kinematics against pinocchio when it is installed.
+The DexPilot engine uses its own numpy ports of the dex-retargeting optimizer and of URDF
+kinematics (`py_airglove_sdk.kinematics`), so it needs neither torch, dex-retargeting nor pinocchio.
+The base dependencies are numpy, scipy (SLSQP) and pyyaml. It runs on Python 3.10–3.13 and Pyodide.
+numpy is held below 2.3 because retargeting segfaults intermittently on numpy 2.3 and later. `pin` is a
+`dev` dependency only: the tests check the kinematics against pinocchio when it is installed.
+
 The URDFs of the built-in hands come from
 [`RoboticsHandURDF_Assets`](https://github.com/whats-lab/RoboticsHandURDF_Assets) and need no install:
 on first use the SDK downloads its release (v1.0.0, checked against a pinned SHA-256) into
@@ -165,10 +166,10 @@ its URDF (relative to the config file, or absolute) and pass the file's path:
 
 `AirGloveReceiver` wraps [AirGloveClient_SDK](https://github.com/whats-lab/AirGloveClient_SDK)
 (`airgloveclient_sdk` 1.0.0). Spine 2.x is not supported since 1.0.0; use 0.4.x (released as `whatslab`)
-for it. Spine sends to one client per machine (UDP 4040), so only one process on the Spine PC
-can receive the glove. Per hand it delivers `HandPose.xr_joints`, the 26 OpenXR joints as a
-`(26, 8)` array relative to the wrist. No wrist pose is given: what Spine
-sends for the wrist is an uncalibrated IMU quaternion, not a wrist pose. Field-level details are in
+for it. By default Spine sends every pair to UDP 4040, and only one process on the Spine PC can
+receive on that port. Per hand it delivers `HandPose.xr_joints`, the 26 OpenXR joints as a
+`(26, 8)` array relative to the wrist. No wrist pose is given: the wrist value Spine sends is the
+back-of-hand rotation aligned to the coordinate frame, not a wrist pose. Field-level details are in
 [API.md](docs/API.md) (OpenXR glove).
 
 Only need the raw glove data, another language (C/C++, C#, Unity, Unreal) or your own
@@ -262,7 +263,7 @@ python -m http.server -d _site
 
 ## Acknowledgments
 
-Py_AirGlove_SDK builds on excellent open-source work:
+Py_AirGlove_SDK builds on:
 [Pinocchio](https://github.com/stack-of-tasks/pinocchio) (reference kinematics in the tests),
 [dex-retargeting](https://github.com/dexsuite/dex-retargeting) (DexPilot hand retargeting, MIT —
 the DexPilot engine's optimizer is a numpy port of it; see
