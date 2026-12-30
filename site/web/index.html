@@ -6,6 +6,12 @@
 <title>py_airglove_sdk hand preview</title>
 <meta name="description" content="Browse the dexterous robot hands supported by py_airglove_sdk and watch each one follow a human hand with DexPilot retargeting.">
 <meta name="color-scheme" content="light dark">
+<script>
+{
+  const theme = new URLSearchParams(location.search).get("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,13 +34,13 @@
   <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span data-i18n="menu">Menu</span>
   </button>
-  <a class="logo" href="#intro"><picture><source srcset="assets/logo/whatslab-logo-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp"><source srcset="assets/logo/whatslab-logo.webp" type="image/webp"><img src="assets/logo/whatslab-logo.png" alt="WHATs LAB" width="180" height="39"></picture></a>
+  <a class="logo" href="#intro"><picture class="logo-light"><source srcset="assets/logo/whatslab-logo.webp" type="image/webp"><img src="assets/logo/whatslab-logo.png" alt="WHATs LAB" width="180" height="39"></picture><picture class="logo-dark"><source srcset="assets/logo/whatslab-logo-dark.webp" type="image/webp"><img src="assets/logo/whatslab-logo-dark.png" alt="WHATs LAB" width="180" height="39"></picture></a>
 </header>
 
 <div id="backdrop" class="backdrop" hidden></div>
 <aside id="sidebar" class="sidebar">
   <div class="side-head">
-    <a class="logo" href="#intro"><picture><source srcset="assets/logo/whatslab-logo-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp"><source srcset="assets/logo/whatslab-logo.webp" type="image/webp"><img src="assets/logo/whatslab-logo.png" alt="WHATs LAB" width="180" height="39"></picture></a>
+    <a class="logo" href="#intro"><picture class="logo-light"><source srcset="assets/logo/whatslab-logo.webp" type="image/webp"><img src="assets/logo/whatslab-logo.png" alt="WHATs LAB" width="180" height="39"></picture><picture class="logo-dark"><source srcset="assets/logo/whatslab-logo-dark.webp" type="image/webp"><img src="assets/logo/whatslab-logo-dark.png" alt="WHATs LAB" width="180" height="39"></picture></a>
     <p class="brand-sub" data-i18n="sub">py_airglove_sdk · Dexterous hand preview</p>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button>

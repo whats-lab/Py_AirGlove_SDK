@@ -101,6 +101,18 @@ body {
 
 .logo { display: inline-block; line-height: 0; }
 
+.logo .logo-dark { display: none; }
+
+:root[data-theme="dark"] .logo .logo-light { display: none; }
+
+:root[data-theme="dark"] .logo .logo-dark { display: inline; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo .logo-light { display: none; }
+
+  :root:not([data-theme="light"]) .logo .logo-dark { display: inline; }
+}
+
 .logo img { width: 210px; height: auto; }
 
 .lang { display: inline-flex; margin-top: 10px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
